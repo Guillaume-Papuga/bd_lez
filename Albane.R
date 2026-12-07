@@ -1,26 +1,30 @@
-
-
-
-
-# 01. ------------------------------------------------------------------------------
-# LIBRARIES AND PATHS DEFINITION  ------------------------------------------------------------------------------
+# 01. --------------------------------------------------------------------------
+# LIBRARIES AND PATHS DEFINITION  ----------------------------------------------
 # -> loads libraries for all scripts 
 # -> defines paths to locate input data and write output files 
 # -> defines date variable for automatic dating of files 
-## Path ------------------------------------------------------------------------------
+## Path ------------------------------------------------------------------------
 dir <- getwd()
 p.raw.data <- file.path(paste0(dir, "/data/raw"))
 p.proc.data <- file.path(paste0(dir, "/data/processed"))
 
-## Libraries ------------------------------------------------------------------------------
-packages = c("tidyverse" # packages' collection for data manipulation 
-             # ""
-) 
-source(file = file.path(paste0(dir, "/03.functions.R")))
+dir.create(file.path(dir, "/figures"), recursive = TRUE)
+dir.create(file.path(dir, "/figures/data_mining"), recursive = TRUE)
+dir.create(file.path(dir, "/figures/analysis"), recursive = TRUE)
 
-# 03. ------------------------------------------------------------------------------
-# FUNCTIONS  ------------------------------------------------------------------------------
-## Packages ------------------------------------------------------------------------------
+p.figures.dm <- file.path(paste0(dir, "/figures/data_mining"))
+p.figures.an <- file.path(paste0(dir, "/figures/analysis"))
+
+
+## Libraries -------------------------------------------------------------------
+packages = c("tidyverse", # packages' collection for data manipulation 
+             "pheatmap" # presence absence matrix
+) 
+# source(file = file.path(paste0(dir, "/03.functions.R")))
+
+# 03. --------------------------------------------------------------------------
+# FUNCTIONS  -------------------------------------------------------------------
+## Packages --------------------------------------------------------------------
 #used in 01.R Package checking 
 package.check <- lapply(
   packages,
@@ -31,7 +35,7 @@ package.check <- lapply(
     }
   }
 )
-# data loading -----------------------------------------------------------------
+## data loading ----------------------------------------------------------------
 # used in 10.R: lastest version of processed data for lutra lutra  
 get_latest_lutra <- function(path) {# creates the list of all files matching the pattern in path
   files <- list.files(
@@ -70,49 +74,97 @@ get_latest_coypus <- function(path) {# creates the list of all files matching th
   files[which.max(dates)] # keeps the latest date/version of the file 
 }
 
-# 01.(suite)------------------------------------------------------------------------------
-## date ------------------------------------------------------------------------------
+# 01.(suite)--------------------------------------------------------------------
+## date ------------------------------------------------------------------------
 # Time stamps for files' name 
 date <- today()
 
-## Processed data loading -------------------------------------------------------
+## Processed data loading ------------------------------------------------------
 # Call to latest processed data function 
 # -> maybe we do it here to not have to do it in every script 
-latest.lutra <- get_latest_lutra(p.proc.data) 
-data_lutra <- read.csv(file = file.path(latest.lutra))
+latest.lutra_2025 <- get_latest_lutra(p.proc.data) 
+data_lutra_2025 <- read.csv(file = file.path(latest.lutra_2025))
 
-latest.coypus <- get_latest_coypus(p.proc.data) 
-data_coypus <- read.csv(file = file.path(latest.coypus))
+latest.coypus_2025 <- get_latest_coypus(p.proc.data) 
+data_coypus_2025 <- read.csv(file = file.path(latest.coypus_2025))
 
-# 02. ------------------------------------------------------------------------------
-# DATA PROCESSING ------------------------------------------------------------------------------
+# 02. --------------------------------------------------------------------------
+# DATA PROCESSING --------------------------------------------------------------
 # -> reads raw data and makes modifications to create processed data  
 # -> saves processed data in /DATA/PROCESSED 
 
-if (exists("data_lutra") & exists("data_coypus") ==F) {
+if (exists("data_lutra_2025") ==F) {
   # Data Myocastor coypus  
-  data_coypus <- read.csv(file = file.path(paste0(p.raw.data, "/coypus_presence.csv")), # reading the data file 
+  data_coypus_2025 <- read.csv(file = file.path(paste0(p.raw.data, "/coypus_presence_2025.csv")), # reading the data file 
                           sep = ";") # setting column separator 
   
-  data_coypus <- data_coypus %>% 
+  data_coypus_2025 <- data_coypus_2025 %>% 
     # hamornizing the columns' names in between df 
     rename(human_disturbance = HD) %>% 
     # changing , to . to avoid NA and changing the columnn type 
     mutate(human_disturbance = as.numeric(gsub(",", ".", human_disturbance)))
   
-  data_coypus$specie <- "Myocastor coypus"
+  data_coypus_2025$specie <- "Myocastor coypus"
+  data_coypus_2025 <- data_coypus_2025 %>%
+    rename("10/01/2022" = "X.01.10.2022.",
+            "09/11/2025" = "X.11.09.2025.",
+           "12/11/2025" = "X.11.12.2025.",
+           "16-18/11/2025" = "X11.16.18.25")
+  
   
   # Data Lutra lutra 
-  data_lutra <- read.csv(file = file.path(paste0(p.raw.data, "/lutra_presence.csv")), # reading the data file 
+  data_lutra_2025 <- read.csv(file = file.path(paste0(p.raw.data, "/lutra_presence_2025.csv")), # reading the data file 
                          sep = "," # setting column separator 
                          , skip = 1 # skipping line one un-useful
   ) 
-  data_lutra$specie <- "Lutra lutra"
+  data_lutra_2025$specie <- "Lutra lutra"
+  data_lutra_2025 <- data_lutra_2025 %>%
+    rename("10/01/2022" = "X.01.10.2022.",
+           "09/11/2025" = "X.11.09.2025.",
+           "12/11/2025" = "X.11.12.2025.",
+           "16-18/11/2025" = "X11.16.18.25")
   
   # Saving data 
-  write.csv(data_lutra, file = file.path(paste0(p.proc.data, "/lutra_processed_", date,".csv")))
+  write.csv(data_lutra_2025, file = file.path(paste0(p.proc.data, "/lutra_processed_2025_", date,".csv")))
   # saveRDS(data_lutra, file = file.path(paste0(p.proc.data, "/lutra_processed_", date,".RData")))
   
-  write.csv(data_coypus, file = file.path(paste0(p.proc.data, "/coypus_processed_", date,".csv")))
+  write.csv(data_coypus_2025, file = file.path(paste0(p.proc.data, "/coypus_processed_2025_", date,".csv")))
   # save(data_coypus, file = file.path(paste0(p.proc.data, "/coypus_processed_", date,".RData")))
 }
+
+# 11. --------------------------------------------------------------------------
+# DATA MINING ------------------------------------------------------------------
+# -> Figures to describe data structure 
+## Presence-absence matrix ----------------------------------------------------- 
+
+sp <- c("coypus_2025", "lutra_2025",
+        "coypus_2026", "lutra_2026"
+        )
+  
+for (s in sp) {
+  y <- get(paste0("data_",s))
+  rownames(y) <- y$transect
+  y <- y[,2:5]
+  
+  png(file.path(p.figures.dm,paste0("pz.abs.matrix.",s,".png")),
+      width = 1000,
+      height = 800)
+  pheatmap(y,
+           color = c("grey94", "#1F968BFF"),
+           cluster_rows = FALSE,
+           cluster_cols = FALSE,
+           legend = TRUE,
+           na_col = "indianred1",
+           angle_col = c("45"),
+           legend_breaks = c(0,1),
+           main = (paste0("Présence absence ",s)),
+           fontsize = 14
+           
+  )
+  dev.off()
+}
+
+
+
+
+
