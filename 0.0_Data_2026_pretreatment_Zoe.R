@@ -46,7 +46,7 @@ rownames(lutra26_t) <- NULL
 lutra26_t
 
 #export csv
-write.csv2(lutra26_t, file.path(paste0(dir, "/data/raw/lutra_2026.csv")), na = "NA", row.names = F)
+write.csv2(lutra26_t, file.path(paste0(dir, "/data/raw/lutra_presence_2026.csv")), na = "NA", row.names = F)
 
 
 
@@ -60,4 +60,4 @@ rownames(coypus26_t) <- NULL
 coypus26_t
 
 #export csv
-write.csv2(coypus26_t, file.path(paste0(dir, "/data/raw/coypus_2026.csv")), na = "NA", row.names = F)
+write.csv2(coypus26_t, file.path(paste0(dir, "/data/raw/coypus_presence_2026.csv")), na = "NA", row.names = F)
