@@ -93,7 +93,7 @@ data_coypus_2025 <- read.csv(file = file.path(latest.coypus_2025))
 # -> reads raw data and makes modifications to create processed data  
 # -> saves processed data in /DATA/PROCESSED 
 
-if (exists("data_lutra_2025") ==F) {
+if (exists("data_lutra_2026") ==F) {
   # Data Myocastor coypus  
   data_coypus_2025 <- read.csv(file = file.path(paste0(p.raw.data, "/coypus_presence_2025.csv")), # reading the data file 
                           sep = ";") # setting column separator 
@@ -111,8 +111,22 @@ if (exists("data_lutra_2025") ==F) {
            "12/11/2025" = "X.11.12.2025.",
            "16-18/11/2025" = "X11.16.18.25")
   
+  # 2026 --------------
+  data_coypus_2026 <- read.csv(file = file.path(paste0(p.raw.data, "/coypus_presence_2026.csv")), # reading the data file 
+                               sep = ";") # setting column separator 
   
-  # Data Lutra lutra 
+  data_coypus_2026$specie <- "Myocastor coypus"
+  data_coypus_2026 <- data_coypus_2026 %>%
+    rename("13/11/2026" = "X13.11.2026",
+           "17/11/2026" = "X17.11.2026",
+           "18/11/2026" = "X18.11.2026",
+           "21/11/2016" = "X21.11.2016",
+           "25/11/2026" = "X25.11.2026",
+           "27/11/2026" = "X27.11.2026",
+           "29/11/2026" = "X29.11.2026",
+           "2/12/2026" = "X2.12.2026")
+  
+  # Data Lutra lutra 2025
   data_lutra_2025 <- read.csv(file = file.path(paste0(p.raw.data, "/lutra_presence_2025.csv")), # reading the data file 
                          sep = "," # setting column separator 
                          , skip = 1 # skipping line one un-useful
@@ -123,12 +137,30 @@ if (exists("data_lutra_2025") ==F) {
            "09/11/2025" = "X.11.09.2025.",
            "12/11/2025" = "X.11.12.2025.",
            "16-18/11/2025" = "X11.16.18.25")
+  # 2026 ----------
+  data_lutra_2026 <- read.csv(file = file.path(paste0(p.raw.data, "/lutra_presence_2026.csv")), # reading the data file 
+                              sep = ";" # setting column separator 
+  ) 
+  data_lutra_2026$specie <- "Lutra lutra"
+  data_lutra_2026 <- data_lutra_2026 %>%
+    rename("13/11/2026" = "X13.11.2026",
+           "17/11/2026" = "X17.11.2026",
+           "18/11/2026" = "X18.11.2026",
+           "21/11/2016" = "X21.11.2016",
+           "25/11/2026" = "X25.11.2026",
+           "27/11/2026" = "X27.11.2026",
+           "29/11/2026" = "X29.11.2026",
+           "2/12/2026" = "X2.12.2026")
   
   # Saving data 
   write.csv(data_lutra_2025, file = file.path(paste0(p.proc.data, "/lutra_processed_2025_", date,".csv")))
+  write.csv(data_lutra_2026, file = file.path(paste0(p.proc.data, "/lutra_processed_2026_", date,".csv")))
+  
   # saveRDS(data_lutra, file = file.path(paste0(p.proc.data, "/lutra_processed_", date,".RData")))
   
   write.csv(data_coypus_2025, file = file.path(paste0(p.proc.data, "/coypus_processed_2025_", date,".csv")))
+  write.csv(data_coypus_2026, file = file.path(paste0(p.proc.data, "/coypus_processed_2026_", date,".csv")))
+  
   # save(data_coypus, file = file.path(paste0(p.proc.data, "/coypus_processed_", date,".RData")))
 }
 
@@ -137,7 +169,8 @@ if (exists("data_lutra_2025") ==F) {
 # -> Figures to describe data structure 
 ## Presence-absence matrix ----------------------------------------------------- 
 
-sp <- c("coypus_2025", "lutra_2025",
+sp <- c(
+        # "coypus_2025", "lutra_2025",
         "coypus_2026", "lutra_2026"
         )
   
