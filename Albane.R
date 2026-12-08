@@ -24,8 +24,11 @@ p.carto <- file.path(paste0(carto, "/Documents-20261109/Cartographie"))
 packages = c("tidyverse", # packages' collection for data manipulation 
              "pheatmap", # presence absence matrix
              # 11.DM_figuresAG.R
-             "sf" # st_read
-             ) 
+             "sf", # st_read
+             "ggplot2",
+             "ggspatial"
+                          )
+
 source(file = file.path(paste0(dir, "/03.functions.AG.R")))
 
 # 01.(suite)--------------------------------------------------------------------
