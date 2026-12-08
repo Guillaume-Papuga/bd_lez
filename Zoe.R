@@ -19,6 +19,8 @@ library("lubridate") #date manipulations
   # Packages to do beautiful figures
   ##Graphics
 library("ggplot2") 
+library("sf") #maps
+library("maps") #maps
 
   #Package to extract GBif data
 library("rgbif")
@@ -113,25 +115,19 @@ coypus_all <- coypus_all %>%
     tot_t_all = rowSums(cbind(tot_t25, tot_t26), na.rm = TRUE)
   )
 
-## Plot ------------------------------------------------------------------------
+## Plot number of positive transects -------------------------------------------
 ### LUTRA ----------------------------------------------------------------------
 
 #2025
 ggplot(lutra25, aes(x = transect , y = tot_t25)) +
-  geom_col() +
-  # geom_text(aes(label = n_estimates,
-  #               y = n_estimates + max(n_estimates) * 0.03),
-  #           size = 3.5) +
+  geom_col(fill = "thistle3") +
   theme_light() +
   theme(axis.text.x = element_text(angle = 0, vjust = 0.5, hjust = 0.5)) +
   labs(x = "Transects", y = "Number of posiitive transect")
 
 #2026
 ggplot(lutra26, aes(x = transect , y = tot_t26)) +
-  geom_col() +
-  # geom_text(aes(label = n_estimates,
-  #               y = n_estimates + max(n_estimates) * 0.03),
-  #           size = 3.5) +
+  geom_col(fill = "rosybrown") +
   theme_light() +
   theme(axis.text.x = element_text(angle = 0, vjust = 0.5, hjust = 0.5)) +
   labs(x = "Transects", y = "Number of posiitive transect")
@@ -151,12 +147,11 @@ ggplot(plot_lutra,
            y = n_tot,
            fill = year)) +
   geom_col(position = "dodge") + 
-  # geom_text(aes(label = n_tot,
-  #               y = n_tot + 0.07),
-  #           size = 3,
-  #           # colour = year
-  #           ) +
-  theme_light() +
+  theme_light()  +
+  scale_fill_manual(values = c(
+    "tot_t25"      = "thistle3",
+    "tot_t26"      = "rosybrown"
+  )) +
   labs(
     x = "Transects",
     y = "Number of positive transect",
@@ -176,12 +171,11 @@ ggplot(plot_lutra2,
            y = n_tot2,
            fill = year)) +
   geom_col() + 
-  # geom_text(aes(label = n_tot,
-  #               y = n_tot + 0.07),
-  #           size = 3,
-  #           # colour = year
-  #           ) +
   theme_light() +
+  scale_fill_manual(values = c(
+    "tot_t25"      = "thistle3",
+    "tot_t26"      = "rosybrown"
+  ))  +
   labs(
     x = "Transects",
     y = "Number of positive transect",
@@ -193,20 +187,14 @@ ggplot(plot_lutra2,
 
 #2025
 ggplot(coypus25, aes(x = transect , y = tot_t25)) +
-  geom_col() +
-  # geom_text(aes(label = n_estimates,
-  #               y = n_estimates + max(n_estimates) * 0.03),
-  #           size = 3.5) +
+  geom_col(fill = "lightblue") +
   theme_light() +
   theme(axis.text.x = element_text(angle = 0, vjust = 0.5, hjust = 0.5)) +
   labs(x = "Transects", y = "Number of posiitive transect")
 
 #2026
 ggplot(coypus26, aes(x = transect , y = tot_t26)) +
-  geom_col() +
-  # geom_text(aes(label = n_estimates,
-  #               y = n_estimates + max(n_estimates) * 0.03),
-  #           size = 3.5) +
+  geom_col(fill = "steelblue2") +
   theme_light() +
   theme(axis.text.x = element_text(angle = 0, vjust = 0.5, hjust = 0.5)) +
   labs(x = "Transects", y = "Number of posiitive transect")
@@ -227,6 +215,10 @@ ggplot(plot_coypus,
            fill = year)) +
   geom_col(position = "dodge") + 
   theme_light() +
+  scale_fill_manual(values = c(
+    "tot_t25"      = "lightblue",
+    "tot_t26"      = "steelblue2"
+  )) +
   labs(
     x = "Transects",
     y = "Number of positive transect",
@@ -245,7 +237,11 @@ ggplot(plot_coypus2,
        aes(x = transect,
            y = n_tot2,
            fill = year)) +
-  geom_col() + 
+  geom_col() +
+  scale_fill_manual(values = c(
+    "tot_t25"      = "lightblue",
+    "tot_t26"      = "steelblue2"
+  )) + 
   theme_light() +
   labs(
     x = "Transects",
@@ -260,15 +256,116 @@ plot_all <- bind_rows(plot_lutra, plot_coypus) %>%
     n_tot2 = ifelse(year == "tot_t26", -n_tot, n_tot)
   )
 
-  ggplot(plot_all, aes(x = transect, y = n_tot2,
+ggplot(plot_all, aes(x = transect, y = n_tot2,
                  fill = interaction(species, year))) +
     geom_col(aes(group = species),
              position = position_dodge(width = 0.8)) +
     scale_fill_manual(values = c(
-      "Lutra lutra.tot_t25"      = "lightsalmon2",
+      "Lutra lutra.tot_t25"      = "thistle3",
       "Myocastor coypus.tot_t25" = "lightblue",
-      "Lutra lutra.tot_t26"      = "coral",
+      "Lutra lutra.tot_t26"      = "rosybrown",
       "Myocastor coypus.tot_t26" = "steelblue2"
     )) +
-    theme_light()
-  
+    theme_light() +
+  labs(title = "Cummulative number of positive transects", y = "Number of positive transects", x = "Transects",
+       fill= "Species per year")
+    
+
+## Mapping presence abscence ---------------------------------------------------
+### Add coordinates ------------------------------------------------------------
+coords <- tibble::tribble(
+  ~transect_id, ~longitude, ~latitude,
+  "L01",  3.877583,  43.649053,
+  "L02",  3.891882,  43.636922,
+  "L020", 3.897472,  43.610037,
+  "L03",  3.904098,  43.592512,
+  "L04",  3.8916794, 43.633211,
+  "M01",  3.807342,  43.634319,
+  "M02",  3.819479,  43.607017,
+  "M03",  3.812337,  43.571335
+)
+
+plot_all <- plot_all %>% 
+  mutate(transect_id = stringr::str_extract(toupper(transect), "[LM]0\\d+")) %>% 
+  left_join(coords, by = "transect_id")
+
+### Map ------------------------------------------------------------------------
+ggplot(plot_all) +
+  aes(x = longitude, y = latitude, group = transect) +
+  geom_point(color = "black") +
+  coord_quickmap()
+
+
+monde <- map_data("world")
+
+# Dimensions d'un rectangle, en degrés (à ajuster selon l'échelle de la carte)
+w <- 0.004   # largeur d'un rectangle
+h <- 0.003   # hauteur
+
+donnees25 <- plot_all %>%
+  filter(year == "tot_t25") %>%
+  mutate(
+    remplissage = ifelse(n_tot >= 1, as.character(species), "Absente"),
+    decal = ifelse(species == "Lutra lutra", 0, 1),
+    xmin = longitude + (decal - 1) * w,
+    xmax = longitude + decal * w,
+    ymin = latitude - h / 2,
+    ymax = latitude + h / 2
+  )
+
+ggplot() +
+  geom_polygon(data = monde,
+               aes(x = long, y = lat, group = group),
+               fill = "white", color = "grey50") +
+  geom_rect(data = donnees25,
+            aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax,
+                fill = remplissage),
+            color = "black", linewidth = 0.3) +
+  scale_fill_manual(
+    name = NULL,
+    values = c("Lutra lutra"       = "rosybrown", 
+               "Myocastor coypus"  = "steelblue2", 
+               "Absente"           = "white"),
+    breaks = c("Lutra lutra", "Myocastor coypus", "Absente"),
+    labels = c("Lutra lutra (présente)",
+               "Myocastor coypus (présent)",
+               "Absente")
+  ) +
+  coord_quickmap(xlim = range(donnees25$longitude, na.rm = TRUE) + c(-0.03, 0.03),
+                 ylim = range(donnees25$latitude,  na.rm = TRUE) + c(-0.03, 0.03)) +
+  labs(x = "Longitude", y = "Latitude",
+       caption = "Gauche = Lutra lutra, droite = Myocastor coypus")
+
+donnees26 <- plot_all %>%
+  filter(year == "tot_t26") %>%
+  mutate(
+    remplissage = ifelse(n_tot >= 1, as.character(species), "Absente"),
+    decal = ifelse(species == "Lutra lutra", 0, 1),
+    xmin = longitude + (decal - 1) * w,
+    xmax = longitude + decal * w,
+    ymin = latitude - h / 2,
+    ymax = latitude + h / 2
+  )
+
+ggplot() +
+  geom_polygon(data = monde,
+               aes(x = long, y = lat, group = group),
+               fill = "white", color = "grey50") +
+  geom_rect(data = donnees26,
+            aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax,
+                fill = remplissage),
+            color = "black", linewidth = 0.3) +
+  scale_fill_manual(
+    name = NULL,
+    values = c("Lutra lutra"       = "rosybrown", 
+               "Myocastor coypus"  = "steelblue2", 
+               "Absente"           = "white"),
+    breaks = c("Lutra lutra", "Myocastor coypus", "Absente"),
+    labels = c("Lutra lutra (présente)",
+               "Myocastor coypus (présent)",
+               "Absente")
+  ) +
+  coord_quickmap(xlim = range(donnees26$longitude, na.rm = TRUE) + c(-0.03, 0.03),
+                 ylim = range(donnees26$latitude,  na.rm = TRUE) + c(-0.03, 0.03)) +
+  labs(x = "Longitude", y = "Latitude",
+       caption = "Gauche = Lutra lutra, droite = Myocastor coypus")
