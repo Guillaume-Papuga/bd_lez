@@ -12,6 +12,16 @@ CLC100_Mosson <- st_transform(CLC100_Mosson, 2154)
 
 CLC100_Transect <- st_read(file.path(p.carto, "CLC_Buffer100_tr.shp"))
 CLC100_Transect <- st_transform(CLC100_Transect, 2154)
+CLC100_Transect <- CLC100_Transect |>
+  select(-c(transect, Spot))|> 
+  rename("delete" = "Nom.Transe")
+CLC100_Transect$Nom.Transe <- CLC100_Transect$delete
+CLC100_Transect <- CLC100_Transect |>
+  select(-c(delete))
+
+CLC100_L020 <- st_read(file.path(p.carto, "CLC_Buffer100_L020.shp"))
+CLC100_L020 <- st_transform(CLC100_L020, 2154)
+CLC100_L020$Nom.Transe <- "L020"
 
 CLC <- st_read(file.path(p.carto, "CLC.shp"))
 CLC <- st_transform(CLC, 2154)
@@ -33,9 +43,11 @@ for (g in geom) {
 }
 rm(sf,df_surf,surf_area)
 
-transect <- unique(Buffer100_Transect$Nom.Transe)
+CLC100_Transect_cplt <- rbind(CLC100_Transect, CLC100_L020)
+
+transect <- unique(Buffer100_Transect_cplt$Nom.Transe)
 for (t in transect) {
-  sf <- CLC100_Transect
+  sf <- CLC100_Transect_cplt
   sf <- sf |>
     filter(Nom.Transe == t)
   sf$surface <- st_area(sf$geometry)
@@ -54,6 +66,7 @@ rm(sf,df_surf,surf_area)
 
 Surfaces <- rbind(Surface_L01,
                   Surface_L02,
+                  Surface_L020,
                   Surface_L03,
                   Surface_L04,
                   Surface_M01,
@@ -63,3 +76,6 @@ Surfaces <- rbind(Surface_L01,
                   Surface_Lez)
 
 Surfaces$Proportion_CLC <- Surfaces$Surface_CLC/Surfaces$Surface_totale
+
+Surfaces$Proportion_CLC <- gsub(" [1]","", Surfaces$Proportion_CLC)
+Surfaces$Proportion_CLC <- as.numeric(Surfaces$Proportion_CLC)
