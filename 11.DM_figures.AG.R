@@ -31,15 +31,136 @@ for (s in sp) {
   dev.off()
 }
 
-## Pourcentage de recouvrement CLC ---------------------------------------------
-CLC100_Lez <- st_read(file.path(p.carto, "CLC_Buffer100_Lez.shp"))
-CLC100_Mosson <- st_read(file.path(p.carto, "CLC_Buffer100_Mosson.shp"))
+## Cartographie Lez-Mosson CLC -------------------------------------------------
+code_CLC <- read.csv(file.path(p.carto,"/CLC_1-0__GPKG_WGS84G_FXX_2018-01-01/CLC_1-0__GPKG_WGS84G_FXX_2018-01-01/Info/Legend/Vector/CLC_legend.csv"),
+                     sep = ";")
+### Palette de couleurs pour classes CLC -----------------------------------------
+lab <- code_CLC |>
+  st_drop_geometry() |>
+  distinct(CLC_CODE, LABEL3)
+labels_clc <- setNames(
+  paste(lab$CLC_CODE, " : ", lab$LABEL3),
+  lab$CLC_CODE
+)
+
+### Couches communes -------------------------------------------------------------
+comm_M <- st_read(file.path(p.carto, "/Communes_Mosson.shp"))
+comm_M <- st_transform(comm_M, 2154)
+comm_L <- st_read(file.path(p.carto, "/Communes_Lez.shp"))
+comm_L <- st_transform(comm_L, 2154)
+comm_ML <- rbind(comm_L,comm_M)
+comm <- st_read(file.path(p.carto, "/composition-communale-region-occitanie/composition-communale-region-occitanie.shp"))
+comm <- st_transform(comm, 2154)
+communes <- comm[st_intersects(comm, st_union(comm_ML), sparse = FALSE), ]
+
+### Couches CLC Lez-Mosson -----------------------------------------------------
+CLC100_Lez <- st_read(file.path(p.carto, "CLC_Buffer100_Lez_tot.shp"))
+CLC100_Lez <- st_transform(CLC100_Lez, 2154)
+
+CLC100_Mosson <- st_read(file.path(p.carto, "CLC_Buffer100_Mosson_tot.shp"))
+CLC100_Mosson <- st_transform(CLC100_Mosson, 2154)
+
+### Carte ----------------------------------------------------------------------
+png(file.path(p.figures.dm,paste0("habitat.png")),
+    width = 1200,
+    height = 800)
+ggplot() +
+    geom_sf(data = CLC100_Mosson, aes(fill = Code_18), color = NA) +
+    geom_sf(data = CLC100_Lez, aes(fill = Code_18), color = NA) +
+    geom_sf(data = communes_Lez  , fill = NA, color = "black", linewidth = 0.4) +
+  
+    scale_fill_viridis_d(option = "turbo",
+                         labels = labels_clc,
+                         name = "Classes CLC")+
+    annotation_scale(location = "bl") +
+    annotation_north_arrow(location = "tr", style = north_arrow_minimal()) +
+    coord_sf(crs = 2154) +
+                labs(title = "Occupation du sol le long de la Mosson et du Lez",
+                     caption = "Source : Corine Land Cover, Copernicus") +
+    
+    theme(
+      legend.title = element_text(size = 12, face = "bold"),
+      legend.text  = element_text(size = 10),
+      plot.title = element_text(size = 16, face = "bold")
+    )
+dev.off()
+
+
+## Cartographie Transect CLC ---------------------------------------------------
 CLC100_Transect <- st_read(file.path(p.carto, "CLC_Buffer100_tr.shp"))
+CLC100_Transect <- st_transform(CLC100_Transect, 2154)
 
+### Carte ---------------------------------------------------------------------- 
+png(file.path(p.figures.dm,paste0("habitat_transect.png")),
+    width = 1200,
+    height = 800)
+ggplot() +
+  # geom_sf(data = CLC100_Mosson, color = 'black', ) +
+  # geom_sf(data = CLC100_Lez, color = 'black') +
+  geom_sf(data = CLC100_Transect, aes(fill = Code_18), color = NA) +
+  # geom_sf(data = communes_Lez  , fill = NA, color = "black", linewidth = 0.4) +
+  
+  scale_fill_viridis_d(option = "turbo",
+                       labels = labels_clc,
+                       name = "Classes CLC")+
+  annotation_scale(location = "bl") +
+  annotation_north_arrow(location = "tr", style = north_arrow_minimal()) +
+  coord_sf(crs = 2154) +
+  labs(title = "Occupation du sol le long de la Mosson et du Lez \n au niveau des transects échantillonnés",
+       caption = "Source : Corine Land Cover, Copernicus") +
+  theme(
+    legend.title = element_text(size = 12, face = "bold"),
+    legend.text  = element_text(size = 10),
+    plot.title = element_text(size = 16, face = "bold")
+  )
+dev.off()
 
+## Pourcentage de recouvrement -------------------------------------------------
+### Data
+source(file = file.path(paste0(dir, "/111.DM_dataCLC_proportion.AG.R")))
 
+Surfaces$Proportion_CLC <- gsub(" [1]","", Surfaces$Proportion_CLC)
+Surfaces$Proportion_CLC <- as.numeric(Surfaces$Proportion_CLC)
+  
+### Graphique Lez-Mosson ------------------------------------------------------- 
 
+png(file.path(p.figures.dm,paste0("prop_habitat_river.png")),
+    width = 1200,
+    height = 800)
+  ggplot(Surfaces[22:53,], aes(x = River, y = Code_18)) +
+    geom_point(aes(size = Proportion_CLC, fill = Code_18), shape = 21, color = "black") +
+    scale_radius(range = c(0, 20), name = "Proportion") +
+    scale_fill_viridis_d(option = "turbo",
+                         labels = labels_clc,
+                         name = "Classes CLC") +
+    labs(x = "Rivière", y = "Code CLC",
+         title = "Proportion des classes d'occupation du sol par Rivière",
+         caption = "Source : Corine Land Cover, Copernicus") +
+    theme_minimal()+
+    theme(
+      legend.title = element_text(size = 12, face = "bold"),
+      legend.text  = element_text(size = 10),
+      plot.title = element_text(size = 16, face = "bold")
+    )
+dev.off()
 
-
-
-
+### Graphique Transect ------------------------------------------------------- 
+png(file.path(p.figures.dm,paste0("prop_habitat_transect.png")),
+    width = 1200,
+    height = 800)
+  ggplot(Surfaces[1:21,], aes(x = River, y = Code_18)) +
+    geom_point(aes(size = Proportion_CLC, fill = Code_18), shape = 21, color = "black") +
+    scale_radius(range = c(0, 20), name = "Proportion") +
+    scale_fill_viridis_d(option = "turbo",
+                         labels = labels_clc,
+                         name = "Classes CLC") +
+    labs(x = "Transect", y = "Code CLC",
+         title = "Proportion des classes d'occupation du sol par transects",
+         caption = "Source : Corine Land Cover, Copernicus") +
+    theme_minimal()+
+    theme(
+      legend.title = element_text(size = 12, face = "bold"),
+      legend.text  = element_text(size = 10),
+      plot.title = element_text(size = 16, face = "bold")
+    )
+dev.off()
