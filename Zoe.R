@@ -1,16 +1,17 @@
 ###################################
 #           SCRIPT 01             #
 #     Created the 10/11/2026      #
-#    Modified the 07/12/2026      #
+#    Modified the 09/12/2026      #
 ###################################
 
-# SETTINGS ---------------------------------------------------------------------
-## Set the path ----------------------------------------------------------------
+#00.SETTINGS ---------------------------------------------------------------------
+##01.Set the path ----------------------------------------------------------------
 dir <- getwd()
 p.raw.data <- file.path(paste0(dir, "/data/raw"))
 p.proc.data <- file.path(paste0(dir, "/data/processed"))
+p.carto <- file.path(paste0(dir, "/data/couches-carto"))
 
-##Packages ---------------------------------------------------------------------
+##02.Packages ---------------------------------------------------------------------
   # Packages to manipulate data
 library("dplyr") #data
 library("tidyr") #data
@@ -19,27 +20,29 @@ library("lubridate") #date manipulations
   # Packages to do beautiful figures
   ##Graphics
 library("ggplot2") 
-library("sf") #maps
+library("sf")   #maps
 library("maps") #maps
+library("ggspatial") #maps
 
   #Package to extract GBif data
-library("rgbif")
+# library("rgbif")
 
-## Time stamps for files' name -------------------------------------------------
+##03.Time stamps for files' name -----------------------------------------------
 today <- today()
 
 
-## Load data M1 GEB ------------------------------------------------------------
+##04.Load data lutra/coypus ----------------------------------------------------
+###041.Data M1 GEB 2025---------------------------------------------------------
 lutra25 <- read.csv(file.path(paste0(dir, "/data/raw/lutra_presence_2025.csv")), 
                     header = T, sep = ",", dec = ".", skip = 1 # skipping line one un-useful
                     )
 coypus25 <- read.csv(file.path(paste0(dir, "/data/raw/coypus_presence_2025.csv")), header = T, sep = ";", dec = ".") #raw data coypus
 
-## Load data M2 GEB ------------------------------------------------------------
+###042.Data M2 GEB 2025---------------------------------------------------------
 lutra26 <- read.csv(file.path(paste0(dir, "/data/raw/lutra_presence_2026.csv")), header = T, sep = ";", dec = ".") #raw data lutra
 coypus26 <- read.csv(file.path(paste0(dir, "/data/raw/coypus_presence_2026.csv")), header = T, sep = ";", dec = ".") #raw data coypus
 
-# DATA PRETREATMENT ------------------------------------------------------------
+#1.0.DATA PRETREATMENT ------------------------------------------------------------
 lutra25$species <- "Lutra lutra"
 lutra25 <- lutra25 %>%
   rename("10-01-2025" = "X.01.10.2022.", #supposed missclic in the data's year
@@ -78,8 +81,9 @@ coypus26 <- coypus26 %>%
          "2-12-2026" = "X2.12.2026" 
   )
 
-# DATA EXPLORATION -------------------------------------------------------------
-## Sum per transects
+#2.0.EXPLORATION DES DONNEES ---------------------------------------------------
+##2.1.Occasions positive (détection de présence lutra/coypus) par transect------
+###Sum per transects
 lutra25 <- lutra25 %>%
   mutate(
     tot_t25 = rowSums(across(2:5), na.rm = TRUE)
@@ -100,7 +104,7 @@ coypus26 <- coypus26 %>%
     tot_t26 = rowSums(across(2:9), na.rm = TRUE)
   )
 
-## Bind tables
+### Bind tables
 lutra_all <- full_join(lutra25, lutra26, by = "transect")
 lutra_all <- lutra_all[,-7] #delete duplicate
 lutra_all <- lutra_all %>%
@@ -115,24 +119,27 @@ coypus_all <- coypus_all %>%
     tot_t_all = rowSums(cbind(tot_t25, tot_t26), na.rm = TRUE)
   )
 
-## Plot number of positive transects -------------------------------------------
-### LUTRA ----------------------------------------------------------------------
-
-#2025
+##2.2.Plot number of positive occasion/transects -------------------------------
+###2.21.LUTRA -------------------------------------------------------------------
+####2.211.2025--------------------------------------------------------------------
 ggplot(lutra25, aes(x = transect , y = tot_t25)) +
   geom_col(fill = "thistle3") +
   theme_light() +
   theme(axis.text.x = element_text(angle = 0, vjust = 0.5, hjust = 0.5)) +
-  labs(x = "Transects", y = "Number of posiitive transect")
+  labs(x = "Transects", y = "Nombre d'occasions positives",
+       title = "Nombre cumulé d'occasions positives à la détection
+       de L. lutra par transect en 2025")
 
-#2026
+####2.212.2026--------------------------------------------------------------------
 ggplot(lutra26, aes(x = transect , y = tot_t26)) +
   geom_col(fill = "rosybrown") +
   theme_light() +
   theme(axis.text.x = element_text(angle = 0, vjust = 0.5, hjust = 0.5)) +
-  labs(x = "Transects", y = "Number of posiitive transect")
+  labs(x = "Transects", y = "Nombre d'occasions positives",
+       title = "Nombre cumulé d'occasions positives à la détection
+       de L. lutra par transect en 2026")
 
-#all years
+####2.213.All years---------------------------------------------------------------
 plot_lutra <- lutra_all %>%
   select(transect, tot_t25, tot_t26) %>%
   pivot_longer(
@@ -150,12 +157,16 @@ ggplot(plot_lutra,
   theme_light()  +
   scale_fill_manual(values = c(
     "tot_t25"      = "thistle3",
-    "tot_t26"      = "rosybrown"
-  )) +
+    "tot_t26"      = "rosybrown"),
+    labels = c("2025",
+               "2026")
+    ) +
   labs(
     x = "Transects",
-    y = "Number of positive transect",
-    fill = "Year"
+    y = "Nombre d'occasions positives",
+    fill = "Année",
+    title = "Nombre cumulé d'occasions positives à la détection
+       de L. lutra par transect par an"
   )
 
 plot_lutra2 <- plot_lutra %>%
@@ -174,32 +185,39 @@ ggplot(plot_lutra2,
   theme_light() +
   scale_fill_manual(values = c(
     "tot_t25"      = "thistle3",
-    "tot_t26"      = "rosybrown"
-  ))  +
+    "tot_t26"      = "rosybrown"),
+    labels = c("2025",
+               "2026")
+    )  +
   labs(
     x = "Transects",
-    y = "Number of positive transect",
-    fill = "Year"
+    y = "Nombre d'occasions positives",
+    fill = "Année",
+    title = "Nombre cumulé d'occasions positives à la détection
+       de L. lutra par transect par année"
   )
     
 
-### COYPUS ---------------------------------------------------------------------
-
-#2025
+###2.22.COYPUS -----------------------------------------------------------------
+####2.221.2025------------------------------------------------------------------
 ggplot(coypus25, aes(x = transect , y = tot_t25)) +
   geom_col(fill = "lightblue") +
   theme_light() +
   theme(axis.text.x = element_text(angle = 0, vjust = 0.5, hjust = 0.5)) +
-  labs(x = "Transects", y = "Number of posiitive transect")
+  labs(x = "Transects", y = "Nombre d'occasions positives",
+       title = "Nombre cumulé d'occasions positives à la détection
+       de M. coypus par transect en 2025")
 
-#2026
+####2.222.2026------------------------------------------------------------------
 ggplot(coypus26, aes(x = transect , y = tot_t26)) +
   geom_col(fill = "steelblue2") +
   theme_light() +
   theme(axis.text.x = element_text(angle = 0, vjust = 0.5, hjust = 0.5)) +
-  labs(x = "Transects", y = "Number of posiitive transect")
+  labs(x = "Transects", y = "Nombre d'occasions positives",
+       title = "Nombre cumulé d'occasions positives à la détection
+       de M. coypus par transect en 2026")
 
-#all years
+####2.223.All years-------------------------------------------------------------
 plot_coypus <- coypus_all %>%
   select(transect, tot_t25, tot_t26) %>%
   pivot_longer(
@@ -217,13 +235,12 @@ ggplot(plot_coypus,
   theme_light() +
   scale_fill_manual(values = c(
     "tot_t25"      = "lightblue",
-    "tot_t26"      = "steelblue2"
-  )) +
-  labs(
-    x = "Transects",
-    y = "Number of positive transect",
-    fill = "Year"
-  )
+    "tot_t26"      = "steelblue2"),
+    labels = c("2025",
+               "2026")) +
+  labs(x = "Transects", y = "Nombre d'occasions positives",
+       title = "Nombre cumulé d'occasions positives à la détection
+       de M. coypus par transect par an")
 
 plot_coypus2 <- plot_coypus %>%
   mutate(
@@ -240,17 +257,18 @@ ggplot(plot_coypus2,
   geom_col() +
   scale_fill_manual(values = c(
     "tot_t25"      = "lightblue",
-    "tot_t26"      = "steelblue2"
-  )) + 
+    "tot_t26"      = "steelblue2"),
+    labels = c("2025",
+               "2026")
+    )+
   theme_light() +
-  labs(
-    x = "Transects",
-    y = "Number of positive transect",
-    fill = "Year"
-  )
+  labs(x = "Transects", y = "Nombre d'occasions positives",
+       fill = "Année",
+       title = "Nombre cumulé d'occasions positives à la détection
+       de M. coypus par transect par an")
 
 
-### 2 SP -----------------------------------------------------------------------
+###2.23. SP -----------------------------------------------------------------------
 plot_all <- bind_rows(plot_lutra, plot_coypus) %>%
   mutate(
     n_tot2 = ifelse(year == "tot_t26", -n_tot, n_tot)
@@ -264,15 +282,20 @@ ggplot(plot_all, aes(x = transect, y = n_tot2,
       "Lutra lutra.tot_t25"      = "thistle3",
       "Myocastor coypus.tot_t25" = "lightblue",
       "Lutra lutra.tot_t26"      = "rosybrown",
-      "Myocastor coypus.tot_t26" = "steelblue2"
-    )) +
+      "Myocastor coypus.tot_t26" = "steelblue2"),
+    labels = c("L.lutra (2025)",
+               "M.coypus (2025)",
+               "L.lutra (2026)",
+               "M.coypus (2026)")) +
     theme_light() +
-  labs(title = "Cummulative number of positive transects", y = "Number of positive transects", x = "Transects",
-       fill= "Species per year")
+    labs(title = "Nombre cumulé d'occasions positives à la détection
+         des deux espèces par transect", y = "Nombre cumulé d'occasion positives", x = "Transects",
+       fill= "Espèce par année")
     
 
-## Mapping presence abscence ---------------------------------------------------
-### Add coordinates ------------------------------------------------------------
+##3.Presence abscence ----------------------------------------------------------
+###3.1.Map ----------------------------------------------------------------------
+# Add coordinates
 coords <- tibble::tribble(
   ~transect_id, ~longitude, ~latitude,
   "L01",  3.877583,  43.649053,
@@ -289,7 +312,7 @@ plot_all <- plot_all %>%
   mutate(transect_id = stringr::str_extract(toupper(transect), "[LM]0\\d+")) %>% 
   left_join(coords, by = "transect_id")
 
-### Map ------------------------------------------------------------------------
+# Map
 ggplot(plot_all) +
   aes(x = longitude, y = latitude, group = transect) +
   geom_point(color = "black") +
@@ -323,19 +346,21 @@ ggplot() +
             color = "black", linewidth = 0.3) +
   scale_fill_manual(
     name = NULL,
-    values = c("Lutra lutra"       = "rosybrown", 
-               "Myocastor coypus"  = "steelblue2", 
+    values = c("Lutra lutra"       = "thistle3", 
+               "Myocastor coypus"  = "lightblue", 
                "Absente"           = "white"),
     breaks = c("Lutra lutra", "Myocastor coypus", "Absente"),
-    labels = c("Lutra lutra (présente)",
-               "Myocastor coypus (présent)",
+    labels = c("L.lutra (présente)",
+               "M.coypus (présent)",
                "Absente")
   ) +
   coord_quickmap(xlim = range(donnees25$longitude, na.rm = TRUE) + c(-0.03, 0.03),
                  ylim = range(donnees25$latitude,  na.rm = TRUE) + c(-0.03, 0.03)) +
   labs(x = "Longitude", y = "Latitude",
-       caption = "Gauche = Lutra lutra, droite = Myocastor coypus")
+       title = "Présence/abscence des deux espèces 
+       sur le Lez et la Mosson en 2025")
 
+# Data presence/absence
 donnees26 <- plot_all %>%
   filter(year == "tot_t26") %>%
   mutate(
@@ -347,14 +372,33 @@ donnees26 <- plot_all %>%
     ymax = latitude + h / 2
   )
 
+# Limites communales -----------------------------------------------------------
+comm_M <- st_read(file.path(p.carto, "/Communes_Mosson.shp"))
+comm_M <- st_transform(comm_M, 4326) #projection WGS84
+comm_L <- st_read(file.path(p.carto, "/Communes_Lez.shp"))
+comm_L <- st_transform(comm_L, 4326) #projection WGS84
+comm_ML <- rbind(comm_L,comm_M)
+comm <- st_read(file.path(p.carto, "/composition-communale-region-occitanie.shp"))
+comm <- st_transform(comm, 4326) #projection WGS84
+communes <- comm[st_intersects(comm, st_union(comm_ML), sparse = FALSE), ]
+
+# Ruisseau ---------------------------------------------------------------------
+lez <- st_read(file.path(p.carto, "/Lez.gpkg"))
+lez <- st_transform(lez, 4326) #projection WGS84
+mosson <- st_read(file.path(p.carto, "/Mosson.gpkg"))
+mosson <- st_transform(mosson, 4326) #projection WGS84
+
 ggplot() +
-  geom_polygon(data = monde,
+  geom_polygon(data = monde,                                                   #couche de base
                aes(x = long, y = lat, group = group),
                fill = "white", color = "grey50") +
-  geom_rect(data = donnees26,
-            aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax,
-                fill = remplissage),
-            color = "black", linewidth = 0.3) +
+  geom_sf(data = communes  , fill = NA, color = "grey", linewidth = 0.4) +     #limites communales
+  geom_sf(data = lez  , fill = NA, color = "cadetblue2", linewidth = 0.7) +      #tracé du Lez 
+  geom_sf(data = mosson  , fill = NA, color = "cadetblue2", linewidth = 0.7) +   #tracé de la Mosson 
+  geom_rect(data = donnees25,
+            aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax,   #coordonnées du rectangle
+                fill = remplissage),                                  #couleur de remplissage = absence ou présence de l'espèce
+            color = "black", linewidth = 0.3) +                       #contours du rectangle
   scale_fill_manual(
     name = NULL,
     values = c("Lutra lutra"       = "rosybrown", 
@@ -365,7 +409,66 @@ ggplot() +
                "Myocastor coypus (présent)",
                "Absente")
   ) +
-  coord_quickmap(xlim = range(donnees26$longitude, na.rm = TRUE) + c(-0.03, 0.03),
-                 ylim = range(donnees26$latitude,  na.rm = TRUE) + c(-0.03, 0.03)) +
+  coord_sf(xlim = range(donnees25$longitude, na.rm = TRUE) + c(-0.01, 0.01),    #xlim de la carte
+           ylim = range(donnees25$latitude,  na.rm = TRUE) + c(-0.01, 0.01),    #ylim de la carte
+           crs = 4326) +                                                        #projection WGS84
   labs(x = "Longitude", y = "Latitude",
-       caption = "Gauche = Lutra lutra, droite = Myocastor coypus")
+       title = "Cartographie des présences/absences de
+       L. lutra et M. coypus détectées en 2025")+
+  annotation_scale(location = "bl") +                               #bl = bottom left, set up manually with pad_x et pad_y = unit(0.05, "cm")
+  annotation_north_arrow(height = unit(0.8, "cm"),                  #taille de la flèche (hauteur)
+                         width = unit(0.8, "cm"),                   #taille de la flèche (largeur)
+                         style = north_arrow_fancy_orienteering(),
+                         location = "tr",                           #tr = top right
+                         )
+
+
+ggplot() +
+  geom_polygon(data = monde,                                                   #couche de base
+               aes(x = long, y = lat, group = group),
+               fill = "white", color = "grey50") +
+  geom_sf(data = communes  , fill = NA, color = "grey", linewidth = 0.4) +     #limites communales
+  geom_sf(data = lez  , fill = NA, color = "cadetblue2", linewidth = 0.7) +      #tracé du Lez 
+  geom_sf(data = mosson  , fill = NA, color = "cadetblue2", linewidth = 0.7) +   #tracé de la Mosson 
+  geom_rect(data = donnees26,
+            aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax,   #coordonnées du rectangle
+                fill = remplissage),                                  #couleur de remplissage = absence ou présence de l'espèce
+            color = "black", linewidth = 0.3) +                       #contours du rectangle
+  scale_fill_manual(
+    name = NULL,
+    values = c("Lutra lutra"       = "rosybrown", 
+               "Myocastor coypus"  = "steelblue2", 
+               "Absente"           = "white"),
+    breaks = c("Lutra lutra", "Myocastor coypus", "Absente"),
+    labels = c("Lutra lutra (présente)",
+               "Myocastor coypus (présent)",
+               "Absente")
+  ) +
+  coord_sf(xlim = range(donnees26$longitude, na.rm = TRUE) + c(-0.01, 0.01),    #xlim de la carte
+           ylim = range(donnees26$latitude,  na.rm = TRUE) + c(-0.01, 0.01),    #ylim de la carte
+           crs = 4326) +                                                        #projection WGS84
+  labs(x = "Longitude", y = "Latitude",
+       title = "Cartographie des présences/absences de
+       L. lutra et M. coypus détectées en 2026")+
+  annotation_scale(location = "bl") +                               #bl = bottom left, set up manually with pad_x et pad_y = unit(0.05, "cm")
+  annotation_north_arrow(height = unit(0.8, "cm"),                  #taille de la flèche (hauteur)
+                         width = unit(0.8, "cm"),                   #taille de la flèche (largeur)
+                         style = north_arrow_fancy_orienteering(),
+                         location = "tr"                           #tr = top right
+  )
+
+
+##4.Abondance des échantillons -------------------------------------------------
+###4.1.Data --------------------------------------------------------------------
+feces25 <- read.csv2(file.path(paste0(dir, "/data/raw/abondance_lutra_coypus_2025.csv")), 
+                    header = T, sep = ";", dec = ".")
+feces26 <- read.csv2(file.path(paste0(dir, "/data/raw/abondance_lutra_coypus_2026.csv")), 
+                     header = T, sep = ";", dec = ".")
+head(feces25)
+
+feces25 <- feces25 %>% 
+  separate_wider_delim(Point.GPS, delim = ",", names = c("latitude", "longitude"), cols_remove = FALSE)
+
+
+###4.2.Plots -------------------------------------------------------------------
+###4.3.Map ---------------------------------------------------------------------
