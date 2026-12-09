@@ -26,8 +26,9 @@ packages = c("tidyverse", # packages' collection for data manipulation
              # 11.DM_figuresAG.R
              "sf", # st_read
              "ggplot2",
-             "ggspatial"
-                          )
+             "ggspatial",
+             "ggrepel" # ajout des légendes de Nom.Transe cartographie
+)
 
 source(file = file.path(paste0(dir, "/03.functions.AG.R")))
 
@@ -75,7 +76,7 @@ data_coypus_2026 <- read.csv(file = file.path(latest.coypus_2026))
 if (exists("data_lutra_2026") ==F) {
   # Data Myocastor coypus  
   data_coypus_2025 <- read.csv(file = file.path(paste0(p.raw.data, "/coypus_presence_2025.csv")), # reading the data file 
-                          sep = ";") # setting column separator 
+                               sep = ";") # setting column separator 
   
   data_coypus_2025 <- data_coypus_2025 %>% 
     # hamornizing the columns' names in between df 
@@ -86,7 +87,7 @@ if (exists("data_lutra_2026") ==F) {
   data_coypus_2025$specie <- "Myocastor coypus"
   data_coypus_2025 <- data_coypus_2025 %>%
     rename("01/10/2025" = "X.01.10.2022.",
-            "09/11/2025" = "X.11.09.2025.",
+           "09/11/2025" = "X.11.09.2025.",
            "12/11/2025" = "X.11.12.2025.",
            "16-18/11/2025" = "X11.16.18.25")
   
@@ -107,8 +108,8 @@ if (exists("data_lutra_2026") ==F) {
   
   # Data Lutra lutra 2025
   data_lutra_2025 <- read.csv(file = file.path(paste0(p.raw.data, "/lutra_presence_2025.csv")), # reading the data file 
-                         sep = "," # setting column separator 
-                         , skip = 1 # skipping line one un-useful
+                              sep = "," # setting column separator 
+                              , skip = 1 # skipping line one un-useful
   ) 
   data_lutra_2025$specie <- "Lutra lutra"
   data_lutra_2025 <- data_lutra_2025 %>%
