@@ -17,14 +17,18 @@ CLC100_Transect <- CLC100_Transect |>
   rename("delete" = "Nom.Transe")
 CLC100_Transect$Nom.Transe <- CLC100_Transect$delete
 CLC100_Transect <- CLC100_Transect |>
-  select(-c(delete))
+  select(-c(delete)) |>
+  filter(fid != 12) # transect M03 en trop sur la couche QGIS
 
 CLC100_L020 <- st_read(file.path(p.carto, "CLC_Buffer100_L020.shp"))
 CLC100_L020 <- st_transform(CLC100_L020, 2154)
 CLC100_L020$Nom.Transe <- "L020"
 
-CLC <- st_read(file.path(p.carto, "CLC.shp"))
-CLC <- st_transform(CLC, 2154)
+if (exists("CLC") == F) {
+  CLC <- st_read(file.path(p.carto, "CLC.shp"))
+  CLC <- st_transform(CLC, 2154)
+}
+
 
 geom <- c("Lez", "Mosson")
 
@@ -45,7 +49,7 @@ rm(sf,df_surf,surf_area)
 
 CLC100_Transect_cplt <- rbind(CLC100_Transect, CLC100_L020)
 
-transect <- unique(Buffer100_Transect_cplt$Nom.Transe)
+transect <- unique(CLC100_Transect_cplt$Nom.Transe)
 for (t in transect) {
   sf <- CLC100_Transect_cplt
   sf <- sf |>
