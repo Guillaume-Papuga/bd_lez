@@ -21,7 +21,7 @@ for (s in sp) {
            cluster_rows = FALSE,
            cluster_cols = FALSE,
            legend = TRUE,
-           na_col = "indianred1",
+           na_col = "lightgrey",
            angle_col = c("45"),
            legend_breaks = c(0,1),
            main = (paste0("Présence absence ",s)),
