@@ -89,10 +89,21 @@ dev.off()
 ## Cartographie Transect CLC ---------------------------------------------------
 CLC100_Transect <- st_read(file.path(p.carto, "CLC_Buffer100_tr.shp"))
 CLC100_Transect <- st_transform(CLC100_Transect, 2154)
+CLC100_Transect <- CLC100_Transect |>
+  filter(fid != 12) # transect M03 en trop sur la couche QGIS
 
 CLC100_L020 <- st_read(file.path(p.carto, "CLC_Buffer100_L020.shp"))
 CLC100_L020 <- st_transform(CLC100_L020, 2154)
 CLC100_L020$Nom.Transe <- "L020"
+
+### Etiquettes transect légende ------------------------------------------------
+etiquettes <- bind_rows(
+  CLC100_L020    |> select(Nom.Transe),
+  CLC100_Transect |> select(Nom.Transe)
+) |>
+  group_by(Nom.Transe) |>
+  summarise(geometry = st_union(geometry), .groups = "drop") |>
+  st_point_on_surface()
 
 ### Carte ---------------------------------------------------------------------- 
 png(file.path(p.figures.dm,paste0("habitat_transect.png")),
