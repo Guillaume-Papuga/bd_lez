@@ -67,7 +67,7 @@ png(file.path(p.figures.dm,paste0("habitat.png")),
 ggplot() +
   geom_sf(data = CLC100_Mosson, aes(fill = Code_18), color = NA) +
   geom_sf(data = CLC100_Lez, aes(fill = Code_18), color = NA) +
-  geom_sf(data = communes_Lez  , fill = NA, color = "black", linewidth = 0.4) +
+  geom_sf(data = communes  , fill = NA, color = "black", linewidth = 0.4) +
   
   scale_fill_viridis_d(option = "turbo",
                        labels = labels_clc,
