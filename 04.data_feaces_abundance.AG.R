@@ -26,9 +26,9 @@ abundance_sf <- st_transform(abundance_sf, 2154)
 # CLC100_Transect <- CLC100_Transect |>
 #   filter(Nom.Transe == "M03")
 
-
 res.strict <- st_join(abundance_sf, CLC100_Transect["Nom.Transe"], join = st_intersects) # M02 fonctionne pas du coup
 res.strict[91:94, 3] <- "M02" # fais à la main mais à auto  
+res.strict[60:62, 3] <- "M02" # fais à la main mais à auto  
 
 # DUPPLIQUE ARTIFICIELLEMENT LES DONNEES ATTENTION 
 # res.freed <- st_join(abundance_sf, CLC100_Transect["Nom.Transe"],
