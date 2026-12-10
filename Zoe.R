@@ -460,96 +460,194 @@ ggplot() +
 
 ##4.Abondance des échantillons -------------------------------------------------
 ###4.1.Data --------------------------------------------------------------------
-feces25 <- read.csv2(file.path(paste0(dir, "/data/raw/abondance_lutra_coypus_2025.csv")), 
+feces25 <- read.csv2(file.path(paste0(dir, "/data/processed/abondance_lutra_coypus_2025_2026-12-10.csv")), 
                     header = T, sep = ";", dec = ".", encoding = "latin1")
-feces26 <- read.csv2(file.path(paste0(dir, "/data/raw/datakk20261202.csv")), 
-                     header = T, sep = ",", dec = ".")
+feces26 <- read.csv2(file.path(paste0(dir, "/data/processed/abondance_lutra_coypus_2026-12-10.csv")), 
+                     header = T, sep = ";", dec = ",")
 
 head(feces25)
 head(feces26)
 
-feces25 <- feces25 %>% 
-  separate_wider_delim(Point.GPS, delim = ",", names = c("latitude", "longitude"), cols_remove = FALSE)
+# feces25 <- feces25 %>%
+#   separate_wider_delim(Point.GPS, delim = ",", names = c("latitude", "longitude"), cols_remove = FALSE)
 
 
 # ###4.2.Plots -------------------------------------------------------------------
-# ###4.21.LUTRA -------------------------------------------------------------------
-# ####4.211.2025--------------------------------------------------------------------
-# ggplot(feces25, aes(x = transect , y = tot_t25)) +
-#   geom_col(fill = "thistle3") +
-#   theme_light() +
-#   theme(axis.text.x = element_text(angle = 0, vjust = 0.5, hjust = 0.5)) +
-#   labs(x = "Transects", y = "Nombre d'occasions positives",
-#        title = "Nombre cumulé d'occasions positives à la détection
-#        de L. lutra par transect en 2025")
-# 
-# ####4.212.2026--------------------------------------------------------------------
-# ggplot(feces26, aes(x = transect , y = tot_t26)) +
-#   geom_col(fill = "rosybrown") +
-#   theme_light() +
-#   theme(axis.text.x = element_text(angle = 0, vjust = 0.5, hjust = 0.5)) +
-#   labs(x = "Transects", y = "Nombre d'occasions positives",
-#        title = "Nombre cumulé d'occasions positives à la détection
-#        de L. lutra par transect en 2026")
-# 
-# ####4.213.All years---------------------------------------------------------------
-# plot_lutra <- lutra_all %>%
-#   select(transect, tot_t25, tot_t26) %>%
-#   pivot_longer(
-#     cols = c(tot_t25, tot_t26),
-#     names_to = "year",
-#     values_to = "n_tot"
-#   ) %>%
-#   mutate(species = "Lutra lutra")
-# 
-# ggplot(plot_lutra,
-#        aes(x = transect,
-#            y = n_tot,
-#            fill = year)) +
-#   geom_col(position = "dodge") + 
-#   theme_light()  +
-#   scale_fill_manual(values = c(
-#     "tot_t25"      = "thistle3",
-#     "tot_t26"      = "rosybrown"),
-#     labels = c("2025",
-#                "2026")
-#   ) +
-#   labs(
-#     x = "Transects",
-#     y = "Nombre d'occasions positives",
-#     fill = "Année",
-#     title = "Nombre cumulé d'occasions positives à la détection
-#        de L. lutra par transect par an"
-#   )
-# 
-# plot_lutra2 <- plot_lutra %>%
-#   mutate(
-#     n_tot2 = case_when(
-#       year == "tot_t26" ~ -n_tot,
-#       TRUE ~ n_tot
-#     )
-#   )
-# 
-# ggplot(plot_lutra2,
-#        aes(x = transect,
-#            y = n_tot2,
-#            fill = year)) +
-#   geom_col() + 
-#   theme_light() +
-#   scale_fill_manual(values = c(
-#     "tot_t25"      = "thistle3",
-#     "tot_t26"      = "rosybrown"),
-#     labels = c("2025",
-#                "2026")
-#   )  +
-#   labs(
-#     x = "Transects",
-#     y = "Nombre d'occasions positives",
-#     fill = "Année",
-#     title = "Nombre cumulé d'occasions positives à la détection
-#        de L. lutra par transect par année"
-#   )
-
-
 
 ###4.3.Map ---------------------------------------------------------------------
+# Data
+coords <- tibble::tribble(
+  ~transect_id, ~longitude, ~latitude,
+  "L01",  3.877583,  43.649053,
+  "L02",  3.891882,  43.636922,
+  "L020", 3.897472,  43.610037,
+  "L03",  3.904098,  43.592512,
+  "L04",  3.8916794, 43.633211,
+  "M01",  3.807342,  43.634319,
+  "M02",  3.819479,  43.607017,
+  "M03",  3.812337,  43.571335
+)
+
+kk25 <- feces25 %>% 
+  mutate(transect_id = stringr::str_extract(toupper(Nom.Transe), "[LM]0\\d+")) %>% 
+  left_join(coords, by = "transect_id")
+kk25 <- kk25[, -c(3, 4)]
+
+kk25_tr <- kk25 %>%
+  group_by(transect_id) %>%
+  summarise(
+    n_tot = n(),
+    n_lutra = sum(Especes == "Lutra lutra", na.rm = TRUE),
+    prop_lutra = n_lutra / n_tot,
+    n_coypus = sum(Especes == "Myocastor coypus", na.rm = TRUE),
+    prop_coypus = n_coypus / n_tot,
+    latitude = latitude,
+    longitude = longitude
+  )
+
+kk25_tr <- kk25_tr %>% 
+  mutate(transect_id = stringr::str_extract(toupper(transect_id), "[LM]0\\d+")) %>% 
+  left_join(coords, by = "transect_id")
+
+kk25_tr
+
+
+ggplot() +
+  geom_polygon(data = monde,                                                   #couche de base
+               aes(x = long, y = lat, group = group),
+               fill = "white", color = "grey50") +
+  geom_sf(data = communes  , fill = NA, color = "grey", linewidth = 0.4) +     #limites communales
+  geom_sf(data = lez  , fill = NA, color = "cadetblue2", linewidth = 0.7) +      #tracé du Lez 
+  geom_sf(data = mosson  , fill = NA, color = "cadetblue2", linewidth = 0.7) +   #tracé de la Mosson 
+  geom_point(data = kk25_tr,
+            aes(x = longitude, y = latitude,   #coordonnées du cercle
+                size = n_tot),                                  #couleur de remplissage = absence ou présence de l'espèce
+            color = "black", linewidth = 0.3) +                       #contours du rectangle
+  scale_fill_manual(
+    name = NULL,
+    values = c("Lutra lutra"       = "rosybrown", 
+               "Myocastor coypus"  = "steelblue2"),
+    breaks = c("Lutra lutra", "Myocastor coypus"),
+    labels = c("Lutra lutra",
+               "Myocastor coypus")
+  ) +
+  coord_sf(xlim = range(kk25_tr$longitude, na.rm = TRUE) + c(-0.01, 0.01),    #xlim de la carte
+           ylim = range(kk25_tr$latitude,  na.rm = TRUE) + c(-0.01, 0.01),    #ylim de la carte
+           crs = 4326) +                                                        #projection WGS84
+  labs(x = "Longitude", y = "Latitude",
+       title = "Cartographie des échantillons détectés de
+       L. lutra et M. coypus détectées en 2025")+
+  annotation_scale(location = "bl") +                               #bl = bottom left, set up manually with pad_x et pad_y = unit(0.05, "cm")
+  annotation_north_arrow(height = unit(0.8, "cm"),                  #taille de la flèche (hauteur)
+                         width = unit(0.8, "cm"),                   #taille de la flèche (largeur)
+                         style = north_arrow_fancy_orienteering(),
+                         location = "tr",                           #tr = top right
+  )
+
+
+#### CLAUDE POUR LES PIE CHARTS
+# install.packages("PieGlyph")
+library(PieGlyph)
+
+#pour les tailles dans les légendes
+breaks <- c(8, 12, 16, 20)
+lim <- range(kk25_tr$n_tot)
+rayons <- 0.25 + (breaks - lim[1]) / diff(lim) * (0.6 - 0.25)
+
+ggplot() +
+  geom_polygon(data = monde, aes(x = long, y = lat, group = group),
+               fill = "white", color = "grey50") +
+  geom_sf(data = communes, fill = NA, color = "grey", linewidth = 0.4) +
+  geom_sf(data = lez, fill = NA, color = "cadetblue2", linewidth = 0.7) +
+  geom_sf(data = mosson, fill = NA, color = "cadetblue2", linewidth = 0.7) +
+  geom_pie_glyph(data = kk25_tr,
+                 aes(x = longitude, y = latitude, radius = n_tot),
+                 slices = c("n_lutra", "n_coypus"),
+                 colour = "black") +
+  scale_radius_continuous(name = "Nb d'échantillons",
+                          range = c(0.25, 0.6),
+                          breaks = breaks) +
+  scale_fill_manual(name = NULL,
+                    values = c(n_lutra = "rosybrown", n_coypus = "steelblue2"),
+                    labels = c(n_lutra = "Lutra lutra",
+                               n_coypus = "Myocastor coypus")) +
+  guides(radius = guide_legend(override.aes = list(radius = rayons * 2.66)),
+         fill = guide_legend(keywidth = unit(0.6, "cm"),
+                             keyheight = unit(0.6, "cm"))) +
+  theme(legend.key.size = unit(1.3, "cm")) +
+  coord_sf(xlim = range(kk25_tr$longitude, na.rm = TRUE) + c(-0.01, 0.01),
+           ylim = range(kk25_tr$latitude, na.rm = TRUE) + c(-0.01, 0.01),
+           crs = 4326) +
+  labs(x = "Longitude", y = "Latitude",
+       title = "Échantillons de L. lutra et M. coypus détectés en 2025") +
+  annotation_scale(location = "bl") +
+  annotation_north_arrow(location = "tr",
+                         height = unit(0.8, "cm"), width = unit(0.8, "cm"),
+                         style = north_arrow_fancy_orienteering())
+
+
+
+###2026
+kk26 <- feces26
+kk26[,-c(12,13)]
+kk26 <- kk26 %>% 
+  mutate(transect_id = stringr::str_extract(toupper(transect_id), "[LM]0\\d+")) %>% 
+  left_join(coords, by = "transect_id")
+
+kk26_tr <- kk26 %>%
+  group_by(transect_id) %>%
+  summarise(
+    n_tot = n(),
+    n_lutra = sum(taxon_name == "Lutra lutra", na.rm = TRUE),
+    prop_lutra = n_lutra / n_tot,
+    n_coypus = sum(taxon_name == "Myocastor coypus", na.rm = TRUE),
+    prop_coypus = n_coypus / n_tot
+  )
+
+kk26_tr <- kk26_tr %>% 
+  mutate(transect_id = stringr::str_extract(toupper(transect_id), "[LM]0\\d+")) %>% 
+  left_join(coords, by = "transect_id")
+
+kk26_tr
+
+
+##### PIE CHARTS
+# install.packages("PieGlyph")
+library(PieGlyph)
+
+#pour les tailles dans les légendes
+lim    <- range(kk26_tr$n_tot)
+breaks <- c(8, 12, 16, 20)
+breaks <- breaks[breaks >= lim[1] & breaks <= lim[2]]
+rayons <- 0.25 + (breaks - lim[1]) / diff(lim) * (0.6 - 0.25)
+
+ggplot() +
+  geom_polygon(data = monde, aes(x = long, y = lat, group = group),
+               fill = "white", color = "grey50") +
+  geom_sf(data = communes, fill = NA, color = "grey", linewidth = 0.4) +
+  geom_sf(data = lez, fill = NA, color = "cadetblue2", linewidth = 0.7) +
+  geom_sf(data = mosson, fill = NA, color = "cadetblue2", linewidth = 0.7) +
+  geom_pie_glyph(data = kk26_tr,
+                 aes(x = longitude, y = latitude, radius = n_tot),
+                 slices = c("n_lutra", "n_coypus"),
+                 colour = "black") +
+  scale_radius_continuous(name = "Nb d'échantillons",
+                          range = c(0.25, 0.6),
+                          breaks = breaks) +
+  scale_fill_manual(name = NULL,
+                    values = c(n_lutra = "rosybrown", n_coypus = "steelblue2"),
+                    labels = c(n_lutra = "Lutra lutra",
+                               n_coypus = "Myocastor coypus")) +
+  guides(radius = guide_legend(override.aes = list(radius = rayons * 2.66)),
+         fill = guide_legend(keywidth = unit(0.6, "cm"),
+                             keyheight = unit(0.6, "cm"))) +
+  theme(legend.key.size = unit(1.3, "cm")) +
+  coord_sf(xlim = range(kk26_tr$longitude, na.rm = TRUE) + c(-0.01, 0.01),
+           ylim = range(kk26_tr$latitude, na.rm = TRUE) + c(-0.01, 0.01),
+           crs = 4326) +
+  labs(x = "Longitude", y = "Latitude",
+       title = "Échantillons de L. lutra et M. coypus détectés en 2026") +
+  annotation_scale(location = "bl") +
+  annotation_north_arrow(location = "tr",
+                         height = unit(0.8, "cm"), width = unit(0.8, "cm"),
+                         style = north_arrow_fancy_orienteering())
