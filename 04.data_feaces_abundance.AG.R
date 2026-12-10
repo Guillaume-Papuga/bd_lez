@@ -31,5 +31,7 @@ abundance_sf <- st_transform(abundance_sf, 2154)
 res.freed <- st_join(abundance_sf, CLC100_Transect["Nom.Transe"],
                join = st_is_within_distance, dist = 500)  # 500 m de tolérance
 
+rownames(res.freed) <- NULL
+  
 write.csv2(res.freed, file.path(p.proc.data, paste0("/abondance_lutra_coypus_2025_",date,".csv")))
   
