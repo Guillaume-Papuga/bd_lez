@@ -17,8 +17,11 @@ p.figures.dm <- file.path(paste0(dir, "/figures/data_mining"))
 p.figures.an <- file.path(paste0(dir, "/figures/analysis"))
 
 ### 11.DM_figures.R
-carto <- dirname(dirname(dir))
-p.carto <- file.path(paste0(carto, "/Documents-20261109/Cartographie"))
+# carto <- dirname(dirname(dir))
+# p.carto <- file.path(paste0(carto, "/Documents-20261109/Cartographie"))
+
+carto <- file.path(paste0(dir, "/data/couches-carto"))
+
 
 ## Libraries -------------------------------------------------------------------
 packages = c("tidyverse", # packages' collection for data manipulation 
