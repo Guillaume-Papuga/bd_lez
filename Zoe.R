@@ -1,7 +1,7 @@
 ###################################
 #           SCRIPT 01             #
 #     Created the 10/11/2026      #
-#    Modified the 09/12/2026      #
+#    Modified the 10/12/2026      #
 ###################################
 
 #00.SETTINGS ---------------------------------------------------------------------
@@ -461,14 +461,95 @@ ggplot() +
 ##4.Abondance des échantillons -------------------------------------------------
 ###4.1.Data --------------------------------------------------------------------
 feces25 <- read.csv2(file.path(paste0(dir, "/data/raw/abondance_lutra_coypus_2025.csv")), 
-                    header = T, sep = ";", dec = ".")
-feces26 <- read.csv2(file.path(paste0(dir, "/data/raw/abondance_lutra_coypus_2026.csv")), 
-                     header = T, sep = ";", dec = ".")
+                    header = T, sep = ";", dec = ".", encoding = "latin1")
+feces26 <- read.csv2(file.path(paste0(dir, "/data/raw/datakk20261202.csv")), 
+                     header = T, sep = ",", dec = ".")
+
 head(feces25)
+head(feces26)
 
 feces25 <- feces25 %>% 
   separate_wider_delim(Point.GPS, delim = ",", names = c("latitude", "longitude"), cols_remove = FALSE)
 
 
-###4.2.Plots -------------------------------------------------------------------
+# ###4.2.Plots -------------------------------------------------------------------
+# ###4.21.LUTRA -------------------------------------------------------------------
+# ####4.211.2025--------------------------------------------------------------------
+# ggplot(feces25, aes(x = transect , y = tot_t25)) +
+#   geom_col(fill = "thistle3") +
+#   theme_light() +
+#   theme(axis.text.x = element_text(angle = 0, vjust = 0.5, hjust = 0.5)) +
+#   labs(x = "Transects", y = "Nombre d'occasions positives",
+#        title = "Nombre cumulé d'occasions positives à la détection
+#        de L. lutra par transect en 2025")
+# 
+# ####4.212.2026--------------------------------------------------------------------
+# ggplot(feces26, aes(x = transect , y = tot_t26)) +
+#   geom_col(fill = "rosybrown") +
+#   theme_light() +
+#   theme(axis.text.x = element_text(angle = 0, vjust = 0.5, hjust = 0.5)) +
+#   labs(x = "Transects", y = "Nombre d'occasions positives",
+#        title = "Nombre cumulé d'occasions positives à la détection
+#        de L. lutra par transect en 2026")
+# 
+# ####4.213.All years---------------------------------------------------------------
+# plot_lutra <- lutra_all %>%
+#   select(transect, tot_t25, tot_t26) %>%
+#   pivot_longer(
+#     cols = c(tot_t25, tot_t26),
+#     names_to = "year",
+#     values_to = "n_tot"
+#   ) %>%
+#   mutate(species = "Lutra lutra")
+# 
+# ggplot(plot_lutra,
+#        aes(x = transect,
+#            y = n_tot,
+#            fill = year)) +
+#   geom_col(position = "dodge") + 
+#   theme_light()  +
+#   scale_fill_manual(values = c(
+#     "tot_t25"      = "thistle3",
+#     "tot_t26"      = "rosybrown"),
+#     labels = c("2025",
+#                "2026")
+#   ) +
+#   labs(
+#     x = "Transects",
+#     y = "Nombre d'occasions positives",
+#     fill = "Année",
+#     title = "Nombre cumulé d'occasions positives à la détection
+#        de L. lutra par transect par an"
+#   )
+# 
+# plot_lutra2 <- plot_lutra %>%
+#   mutate(
+#     n_tot2 = case_when(
+#       year == "tot_t26" ~ -n_tot,
+#       TRUE ~ n_tot
+#     )
+#   )
+# 
+# ggplot(plot_lutra2,
+#        aes(x = transect,
+#            y = n_tot2,
+#            fill = year)) +
+#   geom_col() + 
+#   theme_light() +
+#   scale_fill_manual(values = c(
+#     "tot_t25"      = "thistle3",
+#     "tot_t26"      = "rosybrown"),
+#     labels = c("2025",
+#                "2026")
+#   )  +
+#   labs(
+#     x = "Transects",
+#     y = "Nombre d'occasions positives",
+#     fill = "Année",
+#     title = "Nombre cumulé d'occasions positives à la détection
+#        de L. lutra par transect par année"
+#   )
+
+
+
 ###4.3.Map ---------------------------------------------------------------------
