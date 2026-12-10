@@ -33,5 +33,6 @@ res.freed <- st_join(abundance_sf, CLC100_Transect["Nom.Transe"],
 
 rownames(res.freed) <- NULL
   
-write.csv2(res.freed, file.path(p.proc.data, paste0("/abondance_lutra_coypus_2025_",date,".csv")))
+write.csv2(res.freed, file.path(p.proc.data, paste0("/abondance_lutra_coypus_2025_",date,".csv")),
+           row.names = F)
   
