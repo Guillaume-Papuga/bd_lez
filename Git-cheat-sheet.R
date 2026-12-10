@@ -21,3 +21,10 @@
 # R cheat sheet ----------------------------------------------------------------
 # -> toutes les functions d'un package 
 methods(class = "sf")
+
+
+## Package : sf ----------------------------------------------------------------
+# st_join : recupérer les intersections 
+# join = st_is_within_distance, dist = 500 # avec de la liberté sur intersection 
+# join = st_intersects # si on veut intersection stricte
+
