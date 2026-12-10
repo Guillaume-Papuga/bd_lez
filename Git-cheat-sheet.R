@@ -22,6 +22,8 @@
 # -> toutes les functions d'un package 
 methods(class = "sf")
 
+## base ------------------------------------------------------------------------
+cor(x, y, use = "complete.obs") # pour skip la présence de NA 
 
 ## Package : sf ----------------------------------------------------------------
 # st_join : recupérer les intersections 
