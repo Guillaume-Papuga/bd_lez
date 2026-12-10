@@ -34,6 +34,6 @@ res.strict[91:94, 3] <- "M02" # fais à la main mais à auto
 # res.freed <- st_join(abundance_sf, CLC100_Transect["Nom.Transe"],
 #                join = st_is_within_distance, dist = 500)  # 500 m de tolérance
 
-write.csv2(res.freed, file.path(p.proc.data, paste0("/abondance_lutra_coypus_2025_",date,".csv")),
+write.csv2(res.strict, file.path(p.proc.data, paste0("/abondance_lutra_coypus_2025_",date,".csv")),
            row.names = F)
   
