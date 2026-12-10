@@ -1,7 +1,7 @@
-# 04.data_feaces_abundance.R
+# 04
+# FEACES ABUNDANCE -------------------------------------------------------------
 # -> Links feaces points to transect name for 2025 session
-
-# Data -------------------------------------------------------------------------
+## Data ------------------------------------------------------------------------
 CLC100_Transect <- st_read(file.path(p.carto, "CLC_Buffer100_tr.shp"))
 # CLC100_Transect <- st_transform(CLC100_Transect, 2154)
 CLC100_Transect <- CLC100_Transect |>
