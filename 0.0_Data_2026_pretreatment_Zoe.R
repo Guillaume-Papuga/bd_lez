@@ -137,21 +137,31 @@ feces26 <- read.csv2(file.path(paste0(dir, "/data/raw/datakk20261202.csv")),
 
 unique(feces26$site)
 feces26 <- feces26 %>%
-    mutate(
-      site_net = trimws(site),                                         # delete spaces
-      transect_id = case_when(                                         #to harmonise the naming
-        grepl("20", site, ignore.case = TRUE) ~ "L20",
-        grepl("L03-2", site, ignore.case = TRUE) ~ "L03",
-        grepl("L032", site, ignore.case = TRUE) ~ "L03",
-        grepl("1032", site, ignore.case = TRUE) ~ "L03",
-        grepl("L02 partie 2", site, ignore.case = TRUE) ~ "L02",
-        grepl("L02 partie 3", site, ignore.case = TRUE) ~ "L03",
-        grepl("104", site, ignore.case = TRUE) ~ "L04",
-        TRUE ~ site                                                    # to keeep the original value if no match
-        )
-     ) %>% 
-    filter(transect_id %in% c("L01", "L02", "L020", "L03", "L04", "M01", "M02", "M03"))  %>%   #keep only our transects
+  mutate(
+    site_net = trimws(site),                      # supprime les espaces
+    transect_id = case_when(                      # harmonise les noms
+      grepl("20", site_net) ~ "L20",
+      grepl("L03-2|L032|1032", site_net, ignore.case = TRUE) ~ "L03",
+      grepl("L02 partie 2", site_net, ignore.case = TRUE) ~ "L02",
+      grepl("L02 partie 3", site_net, ignore.case = TRUE) ~ "L03",
+      grepl("104", site_net) ~ "L04",
+      TRUE ~ site_net                             # sinon, garde la valeur nettoyée
+    )
+  ) %>%
+  filter(transect_id %in% c("L01", "L02", "L20", "L03", "L04", "M01", "M02", "M03"))
+
 unique(feces26$transect_id)
+
+#add data lutra
+feces26[35,] <- c("FRA- M2RAINET", "Lutra lutra", "France", "Occitanie", "Hérault", "Juvignac", 
+                  "La Mosson - Bionne", "Transect Master RAINET M02", "NA", "NA", "M02",  "43.607017", 
+                  "3.819479", "NA", "2026-11-25", "AG-JD-ZJ", "fèces", "NA", "M02", "M02")
+feces26[36,] <- c("FRA- M2RAINET", "Lutra lutra", "France", "Occitanie", "Hérault", "Juvignac", 
+                  "La Mosson - Bionne", "Transect Master RAINET M02", "NA", "NA", "M02",  "43.607017", 
+                  "3.819479", "NA", "2026-12-02", "AG-ZJ", "fèces", "NA", "M02", "M02")
+feces26[37,] <- c("FRA- M2RAINET", "Lutra lutra", "France", "Occitanie", "Hérault", "Castelnau-le-Lez", 
+                  "Lez près Clinique du Parc", "Transect Master RAINET L02", "NA", "NA", "L02",  "43.636922", 
+                  "3.891882", "NA", "2026-11-25", "MS-PF-LP", "fèces", "NA", "L02", "L02")
 
 write.csv2(feces26, file.path(paste0(dir, "/data/processed/abondance_lutra_coypus_", today,".csv")), na = "NA", row.names = F)
 
