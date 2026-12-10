@@ -79,8 +79,10 @@ ggplot() +
        caption = "Source : Corine Land Cover, Copernicus") +
   
   theme(
-    legend.title = element_text(size = 12, face = "bold"),
-    legend.text  = element_text(size = 10),
+    legend.title = element_text(size = 14, face = "bold"),
+    legend.text  = element_text(size = 14),
+    axis.title = element_text(size = 14),
+    axis.text = element_text(size = 14),
     plot.title = element_text(size = 16, face = "bold")
   )
 dev.off()
@@ -105,14 +107,25 @@ etiquettes <- bind_rows(
   summarise(geometry = st_union(geometry), .groups = "drop") |>
   st_point_on_surface()
 
+### River lines ----------------------------------------------------------------
+Mosson_line <- st_read(file.path(p.carto, "Mosson 13km.shp"))
+Mosson_line <- st_transform(Mosson_line, 2154)
+
+Lez_line <- st_read(file.path(p.carto, "Lez 13km.shp"))
+Lez_line <- st_transform(Lez_line, 2154)
+
 ### Carte ---------------------------------------------------------------------- 
 png(file.path(p.figures.dm,paste0("habitat_transect.png")),
     width = 1200,
     height = 800)
 
 ggplot() +
+  geom_sf(data = Mosson_line,  color = "black")+
+  geom_sf(data = Lez_line,  color = "black")+
+  
   geom_sf(data = CLC100_L020, aes(fill = Code_18), color = NA) +
   geom_sf(data = CLC100_Transect, aes(fill = Code_18), color = NA) +
+  
   geom_text_repel(
     data = etiquettes,
     aes(label = Nom.Transe, geometry = geometry),
@@ -133,9 +146,11 @@ ggplot() +
   labs(title = "Occupation du sol le long de la Mosson et du Lez \n au niveau des transects échantillonnés",
        caption = "Source : Corine Land Cover, Copernicus") +
   theme(
-    legend.title = element_text(size = 12, face = "bold"),
-    legend.text  = element_text(size = 10),
-    plot.title   = element_text(size = 16, face = "bold")
+    legend.title = element_text(size = 14, face = "bold"),
+    legend.text  = element_text(size = 14),
+    axis.title = element_text(size = 14),
+    axis.text = element_text(size = 14),
+    plot.title = element_text(size = 16, face = "bold")
   )
 
 dev.off()
@@ -160,8 +175,10 @@ ggplot(Surfaces[22:53,], aes(x = River, y = Code_18)) +
        caption = "Source : Corine Land Cover, Copernicus") +
   theme_minimal()+
   theme(
-    legend.title = element_text(size = 12, face = "bold"),
-    legend.text  = element_text(size = 10),
+    legend.title = element_text(size = 14, face = "bold"),
+    legend.text  = element_text(size = 14),
+    axis.title = element_text(size = 14),
+    axis.text = element_text(size = 14),
     plot.title = element_text(size = 16, face = "bold")
   )
 dev.off()
@@ -170,7 +187,7 @@ dev.off()
 png(file.path(p.figures.dm,paste0("prop_habitat_transect.png")),
     width = 1200,
     height = 800)
-ggplot(Surfaces[1:23,], aes(x = River, y = Code_18)) +
+ggplot(Surfaces[1:22,], aes(x = River, y = Code_18)) +
   geom_point(aes(size = Proportion_CLC, fill = Code_18), shape = 21, color = "black") +
   scale_radius(range = c(0, 20), name = "Proportion") +
   scale_fill_viridis_d(option = "turbo",
@@ -181,8 +198,10 @@ ggplot(Surfaces[1:23,], aes(x = River, y = Code_18)) +
        caption = "Source : Corine Land Cover, Copernicus") +
   theme_minimal()+
   theme(
-    legend.title = element_text(size = 12, face = "bold"),
-    legend.text  = element_text(size = 10),
+    legend.title = element_text(size = 14, face = "bold"),
+    legend.text  = element_text(size = 14),
+    axis.title = element_text(size = 14),
+    axis.text = element_text(size = 14),
     plot.title = element_text(size = 16, face = "bold")
   )
 dev.off()
