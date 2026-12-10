@@ -156,7 +156,7 @@ ggplot() +
 dev.off()
 
 ## Pourcentage de recouvrement -------------------------------------------------
-### Data
+### Data -----------------------------------------------------------------------
 source(file = file.path(paste0(dir, "/111.DM_dataCLC_proportion.AG.R")))
 
 ### Graphique Lez-Mosson ------------------------------------------------------- 
@@ -205,4 +205,68 @@ ggplot(Surfaces[1:22,], aes(x = River, y = Code_18)) +
     plot.title = element_text(size = 16, face = "bold")
   )
 dev.off()
+
+
+## Abondance indices de présence ----------------------------------
+### Data -----------------------------------------------------------------------
+
+ab_lutra_coypus_2026 <- read.csv(file = file.path(p.proc.data, "abondance_lutra_coypus_2026-12-10.csv"),
+                            sep = ";")|>
+  select(taxon_name,date_collecte,transect_id)|>
+  mutate(N = 1)|>
+  # group_by(transect_id,)|>
+  summarise(N_indices = sum(N), .by = c(transect_id,taxon_name))|>
+  rename("Transect" = "transect_id",
+         "Espece" = "taxon_name")|>
+  mutate(Annee = 2026)|>
+  mutate(N_indices = -N_indices)
+
+ab_lutra_coypus_2025 <- read.csv(file = file.path(p.proc.data, "abondance_lutra_coypus_2025_2026-12-10.csv"),
+                                 sep = ";")|>
+  select(Date_observation, Especes,Nom.Transe)|>
+  mutate(N = 1)|>
+  summarise(N_indices = sum(N), .by = c(Nom.Transe,Especes))|>
+  rename("Transect" = "Nom.Transe",
+         "Espece" = "Especes")|>
+  mutate(Annee = 2025)
+
+ab_lutra_coypus <- rbind(ab_lutra_coypus_2025, ab_lutra_coypus_2026)
+
+### Histogramme ----------------------------------------------------------------
+png(file.path(p.figures.dm,paste0("cumul.indice.png")),
+    width = 800,
+    height = 300)
+ggplot(ab_lutra_coypus, aes(x = Transect, y = N_indices,
+                     fill = interaction(Annee, Espece))) +
+  geom_col(aes(group = Espece)
+           ,position = position_dodge(width = 1)
+           )+
+  scale_fill_manual(values = c(
+    "2025.Lutra lutra"      = "thistle3",
+    "2026.Lutra lutra"      = "rosybrown",
+    "2025.Myocastor coypus" = "lightblue",
+    "2026.Myocastor coypus" = "steelblue2"),
+    labels = c("L.lutra (2025)",
+               "L.lutra (2026)",
+               "M.coypus (2025)",
+               "M.coypus (2026)")) +
+  theme_light() +
+  labs(title = "Nombre cumulé d'indices pour chaque espèce",
+       y = "Nombre cumulé d'indices de présence", x = "Transects",
+       fill= "Espèce par année")
+dev.off()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
