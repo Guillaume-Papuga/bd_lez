@@ -4,7 +4,7 @@
 ## Presence-absence matrix ----------------------------------------------------- 
 
 sp <- c(
-  "coypus_2025", "lutra_2025",
+  # "coypus_2025", "lutra_2025",
   "coypus_2026", "lutra_2026"
 )
 
