@@ -16,3 +16,8 @@
 
 # -> Obtenir un résumé d'un repo GitHub
 # remplacer "hub" par "ingest" dans URL de repos : 
+
+
+# R cheat sheet ----------------------------------------------------------------
+# -> toutes les functions d'un package 
+methods(class = "sf")
