@@ -1,10 +1,10 @@
 ###################################
 #           SCRIPT 01             #
 #     Created the 07/12/2026      #
-#    Modified the 07/12/2026      #
+#    Modified the 10/12/2026      #
 ###################################
 
-# SETTINGS ---------------------------------------------------------------------
+#0. SETTINGS ---------------------------------------------------------------------
 ## Set the path ----------------------------------------------------------------
 dir <- getwd()
 p.raw.data <- file.path(paste0(dir, "/data/raw"))
@@ -13,11 +13,12 @@ p.proc.data <- file.path(paste0(dir, "/data/processed"))
 ##Packages ---------------------------------------------------------------------
 # Packages to manipulate data
 library("dplyr")
+library("sf")   #geographic data
 
 ## Load data csv ---------------------------------------------------------------
 data26 <- read.csv(file.path(paste0(dir, "/data/raw/presence_absence_lutra_coypus_2026.csv")), header = T, sep = ",", dec = ".")
 
-# Data pre-processing ----------------------------------------------------------
+#1. Presence absence data pre-processing ----------------------------------------------------------
 ## Cleaning --------------------------------------------------------------------
 names(data26)[2] <- "species"
 
@@ -28,6 +29,7 @@ lutra26 <- data26 %>%
 
 coypus26 <- data26 %>% 
   filter(species == "ragondin")
+coypus26[7,9] <- NA  #to correct a missclic (no data at M03 the 29/11/26)
 
 #check
 lutra26
@@ -46,7 +48,7 @@ rownames(lutra26_t) <- NULL
 lutra26_t
 
 #export csv
-write.csv2(lutra26_t, file.path(paste0(dir, "/data/raw/lutra_presence_2026.csv")), na = "NA", row.names = F)
+write.csv2(lutra26_t, file.path(paste0(dir, "/data/processed/lutra_presence_", today, ".csv")), na = "NA", row.names = F)
 
 
 
@@ -60,4 +62,96 @@ rownames(coypus26_t) <- NULL
 coypus26_t
 
 #export csv
-write.csv2(coypus26_t, file.path(paste0(dir, "/data/raw/coypus_presence_2026.csv")), na = "NA", row.names = F)
+write.csv2(coypus26_t, file.path(paste0(dir, "/data/processed/coypus_presence_", today, ".csv")), na = "NA", row.names = F)
+
+
+# #2. Feces abundance data -------------------------------------------------------
+# 
+# sample26 <- read.csv2(file.path(paste0(dir, "/data/raw/Faeces_nutria-group_hj8pg99.csv")),
+#                      sep = ",", dec = ".", ) %>% 
+#   select(c("Species", "Record_your_current_location.Latitude", "Record_your_current_location.Longitude")) %>%  #select needed variables
+#   filter(Species != "none")                                                                                    #delete the other data than ours
+# names(sample26)[2] <- "Latitude"
+# names(sample26)[3] <- "Longitude"
+#   
+# transects26 <- read.csv2(file.path(paste0(dir, "/data/raw/Faeces_nutria.csv")),
+#                       sep = ",", dec = ".", ) %>% 
+#   select(c("Enter_a_date_and_time", "transect_number", "Collector_s_initials", "SubmitterName")) %>% #select needed variables
+#   filter(SubmitterName == "Master_Rainet_2027") %>%                                                  #keep only our transects
+#   select(-SubmitterName) %>%                                                                         #delete because not usefull anymore
+#   mutate(
+#     transect_id = case_when(                                               #to harmonise the naming
+#       grepl("20", transect_number, ignore.case = TRUE) ~ "L20",
+#       grepl("L03-2", transect_number, ignore.case = TRUE) ~ "L03",
+#       grepl("L032", transect_number, ignore.case = TRUE) ~ "L03",
+#       grepl("103", transect_number, ignore.case = TRUE) ~ "L03",
+#       grepl("1032", transect_number, ignore.case = TRUE) ~ "L03",
+#       grepl("L02 partie 2", transect_number, ignore.case = TRUE) ~ "L02",
+#       grepl("L02 partie 3", transect_number, ignore.case = TRUE) ~ "L03",
+#       grepl("104", transect_number, ignore.case = TRUE) ~ "L04",
+#       grepl("M03 ", transect_number, ignore.case = TRUE) ~ "M03",
+#       TRUE ~ transect_number                                                # to keeep the original value if no match
+#       )
+#   )
+# 
+# subset(sample26, sample26$Species == "otter") #4 loutre???!!! TO CHECK AFTER
+# 
+# unique(transects26$transect_id)
+# 
+# subset(transects26, transects26$transect_id == "M03")
+# # Enter_a_date_and_time transect_number Collector_s_initials transect_id
+# # 1  2026-12-02T09:12:00.000+01:00            M03                    HB         M03
+# # 10 2026-11-21T09:14:00.000+01:00             M03     Rainet groupe CD         M03
+# # MANQUE UNE SORTIE M03!!!!!
+# 
+# # Link feaces points to transect name for the 2026 session
+# ## Data ------------------------------------------------------------------------
+# CLC100_Transect <- st_read(file.path(p.carto, "CLC_Buffer100_tr.shp"))
+# CLC100_Transect <- st_transform(CLC100_Transect, 2154) #projection L93
+# CLC100_Transect <- CLC100_Transect %>% 
+#   select(-c(transect, Spot)) %>%  
+#   rename("delete" = "Nom.Transe")
+# CLC100_Transect$Nom.Transe <- CLC100_Transect$delete
+# CLC100_Transect <- CLC100_Transect %>% 
+#   select(-c(delete)) %>% 
+#   filter(fid != 12) # transect M03 en trop sur la couche .shp
+# CLC100_Transect <- st_transform(CLC100_Transect, 2154)
+# 
+# sample26_sf <- st_as_sf(sample26, coords = c("Longitude","Latitude"))
+# sample26_sf <- st_set_crs(sample26_sf, 4326)    #appliquer la projection WGS84 (car degrés)
+# sample26_sf <- st_transform(sample26_sf, 2154)  #convertir la projection en L93 (plus simple pour sortir des mettres pour plus tard)
+# 
+# 
+# # res.strict <- st_join(abundance_sf, CLC100_Transect["Nom.Transe"], join = st_intersects) # M02 fonctionne pas du coup 
+# res.freed <- st_join(sample26_sf, CLC100_Transect["Nom.Transe"],
+#                      join = st_is_within_distance, dist = 500) %>%  # 500 m de tolérance
+#   filter(!is.na(Nom.Transe)) %>%  
+#   rename("transect_id" = "Nom.Transe")
+# 
+# # write.csv2(res.freed, file.path(p.proc.data, paste0("/abondance_lutra_coypus_2025_",date,".csv")))
+# 
+# subset(res.freed, res.freed$Species == "otter") #10 loutre???!!! TO CHECK AFTER
+
+feces26 <- read.csv2(file.path(paste0(dir, "/data/raw/datakk20261202.csv")), 
+                     header = T, sep = ",", dec = ".")
+
+unique(feces26$site)
+feces26 <- feces26 %>%
+    mutate(
+      site_net = trimws(site),                                         # delete spaces
+      transect_id = case_when(                                         #to harmonise the naming
+        grepl("20", site, ignore.case = TRUE) ~ "L20",
+        grepl("L03-2", site, ignore.case = TRUE) ~ "L03",
+        grepl("L032", site, ignore.case = TRUE) ~ "L03",
+        grepl("1032", site, ignore.case = TRUE) ~ "L03",
+        grepl("L02 partie 2", site, ignore.case = TRUE) ~ "L02",
+        grepl("L02 partie 3", site, ignore.case = TRUE) ~ "L03",
+        grepl("104", site, ignore.case = TRUE) ~ "L04",
+        TRUE ~ site                                                    # to keeep the original value if no match
+        )
+     ) %>% 
+    filter(transect_id %in% c("L01", "L02", "L020", "L03", "L04", "M01", "M02", "M03"))  %>%   #keep only our transects
+unique(feces26$transect_id)
+
+write.csv2(feces26, file.path(paste0(dir, "/data/processed/abondance_lutra_coypus_", today,".csv")), na = "NA", row.names = F)
+
