@@ -4,27 +4,35 @@
 # -> for each river (Lez, Mosson) and each Transect 
 
 ## Data ------------------------------------------------------------------------
-CLC100_Lez <- st_read(file.path(p.carto, "CLC_Buffer100_Lez_tot.shp"))
-CLC100_Lez <- st_transform(CLC100_Lez, 2154)
+if (!exists("CLC100_Lez")) {
+  CLC100_Lez <- st_read(file.path(p.carto, "CLC_Buffer100_Lez_tot.shp"))
+  CLC100_Lez <- st_transform(CLC100_Lez, 2154)
+}
 
-CLC100_Mosson <- st_read(file.path(p.carto, "CLC_Buffer100_Mosson_tot.shp"))
-CLC100_Mosson <- st_transform(CLC100_Mosson, 2154)
+if (!exists("CLC100_Mosson")) {
+  CLC100_Mosson <- st_read(file.path(p.carto, "CLC_Buffer100_Mosson_tot.shp"))
+  CLC100_Mosson <- st_transform(CLC100_Mosson, 2154)
+}
 
-CLC100_Transect <- st_read(file.path(p.carto, "CLC_Buffer100_tr.shp"))
-CLC100_Transect <- st_transform(CLC100_Transect, 2154)
-CLC100_Transect <- CLC100_Transect |>
-  select(-c(transect, Spot))|> 
-  rename("delete" = "Nom.Transe")
-CLC100_Transect$Nom.Transe <- CLC100_Transect$delete
-CLC100_Transect <- CLC100_Transect |>
-  select(-c(delete)) |>
-  filter(fid != 12) # transect M03 en trop sur la couche QGIS
+if (!exists("CLC100_Transect")) {
+  CLC100_Transect <- st_read(file.path(p.carto, "CLC_Buffer100_tr.shp"))
+  CLC100_Transect <- st_transform(CLC100_Transect, 2154)
+  CLC100_Transect <- CLC100_Transect |>
+    select(-c(transect, Spot))|> 
+    rename("delete" = "Nom.Transe")
+  CLC100_Transect$Nom.Transe <- CLC100_Transect$delete
+  CLC100_Transect <- CLC100_Transect |>
+    select(-c(delete)) |>
+    filter(fid != 12) # transect M03 en trop sur la couche QGIS
+}
 
-CLC100_L020 <- st_read(file.path(p.carto, "CLC_Buffer100_L020.shp"))
-CLC100_L020 <- st_transform(CLC100_L020, 2154)
-CLC100_L020$Nom.Transe <- "L020"
+if (!exists("CLC100_L020")) {
+  CLC100_L020 <- st_read(file.path(p.carto, "CLC_Buffer100_L020.shp"))
+  CLC100_L020 <- st_transform(CLC100_L020, 2154)
+  CLC100_L020$Nom.Transe <- "L020"
+}
 
-if (exists("CLC") == F) {
+if (!exists("CLC")) {
   CLC <- st_read(file.path(p.carto, "CLC.shp"))
   CLC <- st_transform(CLC, 2154)
 }
