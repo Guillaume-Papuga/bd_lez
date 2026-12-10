@@ -27,11 +27,13 @@ abundance_sf <- st_transform(abundance_sf, 2154)
 #   filter(Nom.Transe == "M03")
 
 
-# res.strict <- st_join(abundance_sf, CLC100_Transect["Nom.Transe"], join = st_intersects) # M02 fonctionne pas du coup 
-res.freed <- st_join(abundance_sf, CLC100_Transect["Nom.Transe"],
-               join = st_is_within_distance, dist = 500)  # 500 m de tolérance
+res.strict <- st_join(abundance_sf, CLC100_Transect["Nom.Transe"], join = st_intersects) # M02 fonctionne pas du coup
+res.strict[91:94, 3] <- "M02" # fais à la main mais à auto  
 
-rownames(res.freed) <- NULL
-  
-write.csv2(res.freed, file.path(p.proc.data, paste0("/abondance_lutra_coypus_2025_",date,".csv")))
+# DUPPLIQUE ARTIFICIELLEMENT LES DONNEES ATTENTION 
+# res.freed <- st_join(abundance_sf, CLC100_Transect["Nom.Transe"],
+#                join = st_is_within_distance, dist = 500)  # 500 m de tolérance
+
+write.csv2(res.strict, file.path(p.proc.data, paste0("/abondance_lutra_coypus_2025_",date,".csv")),
+           row.names = F)
   
