@@ -177,5 +177,5 @@ feces26[72,] <- c("FRA- M2RAINET", "Lutra lutra", "France", "Occitanie", "Hérau
 
 
 
-write.csv2(feces26, file.path(paste0(dir, "/data/processed/abondance_lutra_coypus_", today,".csv")), na = "NA", row.names = F)
+write.csv2(feces26, file.path(paste0(dir, "/data/processed/abondance_lutra_coypus_2026_", today,".csv")), na = "NA", row.names = F)
 
