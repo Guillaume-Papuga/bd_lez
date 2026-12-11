@@ -18,10 +18,13 @@ library("sf")   #geographic data
 ## Load data csv ---------------------------------------------------------------
 data26 <- read.csv(file.path(paste0(dir, "/data/raw/presence_absence_lutra_coypus_2026.csv")), 
                    header = T, sep = ";", dec = ".")
+data25 <- read.csv(file.path(paste0(dir, "/data/raw/presence_absence_lutra_coypus_2025.csv")), 
+                   header = T, sep = ";", dec = ".")
 
 #1. Presence absence data pre-processing ----------------------------------------------------------
 ## Cleaning --------------------------------------------------------------------
 names(data26)[2] <- "species"
+names(data25)[2] <- "species"
 
 ## Re-arranging ----------------------------------------------------------------
 ### Per species ----------------------------------------------------------------
@@ -30,16 +33,37 @@ lutra26 <- data26 %>%
 
 coypus26 <- data26 %>% 
   filter(species == "ragondin")
-coypus26[7,9] <- NA  #to correct a missclic (no data at M03 the 29/11/26)
+
+lutra25 <- data25 %>% 
+  filter(species == "loutre")
+
+coypus25 <- data25 %>% 
+  filter(species == "ragondin")
 
 #check
 lutra26
 coypus26
 
+lutra25
+coypus25
+
 nrow(data26) == nrow(lutra26) + nrow(coypus26) #must be TRUE
+nrow(data25) == nrow(lutra25) + nrow(coypus25) #must be TRUE
 
 ### Martix occ x sites ---------------------------------------------------------
-#### LUTRA ---------------------------------------------------------------------
+#### LUTRA 2025 ----------------------------------------------------------------
+lutra25 <- lutra25[,-2]
+
+lutra25_t <- as.data.frame(t(lutra25[-1])) #remove the date column
+colnames(lutra25_t) <- lutra25$Date #date into column names
+lutra25_t <- cbind(transect = rownames(lutra25_t), lutra25_t) #transects into a column
+rownames(lutra25_t) <- NULL
+lutra25_t
+
+#export csv
+write.csv2(lutra25_t, file.path(paste0(dir, "/data/processed/lutra_presence_2025_", today, ".csv")), na = "NA", row.names = F)
+
+#### LUTRA 2026 ----------------------------------------------------------------
 lutra26 <- lutra26[,-2]
 
 lutra26_t <- as.data.frame(t(lutra26[-1])) #remove the date column
@@ -51,6 +75,29 @@ lutra26_t
 #export csv
 write.csv2(lutra26_t, file.path(paste0(dir, "/data/processed/lutra_presence_2026_", today, ".csv")), na = "NA", row.names = F)
 
+#### COYPUS 2025 --------------------------------------------------------------------
+coypus25 <- coypus25[,-2]
+
+coypus25_t <- as.data.frame(t(coypus25[-1])) #remove the date column
+colnames(coypus25_t) <- coypus25$Date #date into column names
+coypus25_t <- cbind(transect = rownames(coypus25_t), coypus25_t) #transects into a column
+rownames(coypus25_t) <- NULL
+coypus25_t
+
+#export csv
+write.csv2(coypus25_t, file.path(paste0(dir, "/data/processed/coypus_presence_2025_", today, ".csv")), na = "NA", row.names = F)
+
+#### COYPUS 2026 --------------------------------------------------------------------
+coypus26 <- coypus26[,-2]
+
+coypus26_t <- as.data.frame(t(coypus26[-1])) #remove the date column
+colnames(coypus26_t) <- coypus26$Date #date into column names
+coypus26_t <- cbind(transect = rownames(coypus26_t), coypus26_t) #transects into a column
+rownames(coypus26_t) <- NULL
+coypus26_t
+
+#export csv
+write.csv2(coypus26_t, file.path(paste0(dir, "/data/processed/coypus_presence_2026_", today, ".csv")), na = "NA", row.names = F)
 
 
 #### COYPUS --------------------------------------------------------------------
@@ -64,6 +111,7 @@ coypus26_t
 
 #export csv
 write.csv2(coypus26_t, file.path(paste0(dir, "/data/processed/coypus_presence_2026_", today, ".csv")), na = "NA", row.names = F)
+
 
 
 # #2. Feces abundance data -------------------------------------------------------
@@ -167,8 +215,8 @@ feces26[37,] <- c("FRA- M2RAINET", "Lutra lutra", "France", "Occitanie", "Hérau
 n <- nrow(feces26)
 for (f in 38:71) {
   feces26[f,] <- c("FRA- M2RAINET", "Myocastor coypus", "France", "Occitanie", "Hérault", "Lavérune", 
-                    "Prairie des Berges de La Mosson - Moulin de Tourtourel", "Transect Master RAINET M03", "NA", "NA", "M03",  "X", 
-                    "Y", "NA", "2026-12-11", "MS-SF-HB-ZJL-AG", "fèces", "NA", "M03", "M03")
+                   "Prairie des Berges de La Mosson - Moulin de Tourtourel", "Transect Master RAINET M03", "NA", "NA", "M03",  "X", 
+                   "Y", "NA", "2026-12-11", "MS-SF-HB-ZJL-AG", "fèces", "NA", "M03", "M03")
   
 }
 

@@ -25,7 +25,7 @@ for (s in sp) {
            angle_col = c("45"),
            legend_breaks = c(0,1),
            main = (paste0("Présence absence ",s)),
-           fontsize = 14
+           fontsize = 20
            
   )
   dev.off()
@@ -210,7 +210,7 @@ dev.off()
 ## Abondance indices de présence ----------------------------------
 ### Data -----------------------------------------------------------------------
 
-ab_lutra_coypus_2026 <- read.csv(file = file.path(p.proc.data, "abondance_lutra_coypus_2026-12-10.csv"),
+ab_lutra_coypus_2026 <- read.csv(file = file.path(p.proc.data, "abondance_lutra_coypus_2026_2026-12-10.csv"),
                             sep = ";")|>
   select(taxon_name,date_collecte,transect_id)|>
   mutate(N = 1)|>
