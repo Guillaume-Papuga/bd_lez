@@ -16,7 +16,7 @@ package.check <- lapply(
 get_latest_lutra2025 <- function(path) {# creates the list of all files matching the pattern in path
   files <- list.files(
     path,
-    pattern = "lutra_processed_2025_\\d{4}-\\d{2}-\\d{2}\\.csv$",# date definition pattern
+    pattern = "lutra_presence_2025_\\d{4}-\\d{2}-\\d{2}\\.csv$",# date definition pattern
     full.names = TRUE
   )
   
@@ -25,7 +25,7 @@ get_latest_lutra2025 <- function(path) {# creates the list of all files matching
   }
   
   dates <- as.Date( # substracts the basename of the files to only keep the dates
-    sub(".*lutra_processed_2025_(\\d{4}-\\d{2}-\\d{2})\\.csv", "\\1", basename(files))
+    sub(".*lutra_presence_2025_(\\d{4}-\\d{2}-\\d{2})\\.csv", "\\1", basename(files))
   ) 
   
   files[which.max(dates)] # keeps the latest date/version of the file 
@@ -35,7 +35,7 @@ get_latest_lutra2025 <- function(path) {# creates the list of all files matching
 get_latest_coypus2025 <- function(path) {# creates the list of all files matching the pattern in path
   files <- list.files(
     path,
-    pattern = "coypus_processed_2025_\\d{4}-\\d{2}-\\d{2}\\.csv$",# date definition pattern
+    pattern = "coypus_presence_2025_\\d{4}-\\d{2}-\\d{2}\\.csv$",# date definition pattern
     full.names = TRUE
   )
   
@@ -44,7 +44,7 @@ get_latest_coypus2025 <- function(path) {# creates the list of all files matchin
   }
   
   dates <- as.Date( # substracts the basename of the files to only keep the dates
-    sub(".*coypus_processed_2025_(\\d{4}-\\d{2}-\\d{2})\\.csv", "\\1", basename(files))
+    sub(".*coypus_presence_2025_(\\d{4}-\\d{2}-\\d{2})\\.csv", "\\1", basename(files))
   ) 
   
   files[which.max(dates)] # keeps the latest date/version of the file 
@@ -55,7 +55,7 @@ get_latest_coypus2025 <- function(path) {# creates the list of all files matchin
 get_latest_lutra2026 <- function(path) {# creates the list of all files matching the pattern in path
   files <- list.files(
     path,
-    pattern = "lutra_processed_2026_\\d{4}-\\d{2}-\\d{2}\\.csv$",# date definition pattern
+    pattern = "lutra_presence_2026_\\d{4}-\\d{2}-\\d{2}\\.csv$",# date definition pattern
     full.names = TRUE
   )
   
@@ -64,7 +64,7 @@ get_latest_lutra2026 <- function(path) {# creates the list of all files matching
   }
   
   dates <- as.Date( # substracts the basename of the files to only keep the dates
-    sub(".*lutra_processed_2026_(\\d{4}-\\d{2}-\\d{2})\\.csv", "\\1", basename(files))
+    sub(".*lutra_presence_2026_(\\d{4}-\\d{2}-\\d{2})\\.csv", "\\1", basename(files))
   ) 
   
   files[which.max(dates)] # keeps the latest date/version of the file 
@@ -74,7 +74,7 @@ get_latest_lutra2026 <- function(path) {# creates the list of all files matching
 get_latest_coypus2026 <- function(path) {# creates the list of all files matching the pattern in path
   files <- list.files(
     path,
-    pattern = "coypus_presence_2026-\\d{4}-\\d{2}-\\d{2}\\.csv$",# date definition pattern
+    pattern = "coypus_presence_2026_\\d{4}-\\d{2}-\\d{2}\\.csv$",# date definition pattern
     full.names = TRUE
   )
   
@@ -83,7 +83,7 @@ get_latest_coypus2026 <- function(path) {# creates the list of all files matchin
   }
   
   dates <- as.Date( # substracts the basename of the files to only keep the dates
-    sub(".*coypus_presence_2026-(\\d{4}-\\d{2}-\\d{2})\\.csv", "\\1", basename(files))
+    sub(".*coypus_presence_2026_(\\d{4}-\\d{2}-\\d{2})\\.csv", "\\1", basename(files))
   ) 
   
   files[which.max(dates)] # keeps the latest date/version of the file 
