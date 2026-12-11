@@ -1,0 +1,73 @@
+code_mission,taxon_name,pays,region,departement,commune,lieu_dit,details,code_terrain,code_centre,site,latitude,longitude,precision,date_collecte,collecteurs,type_collecte,observations
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Juvignac,La Mosson - Bionne,,,SPIR1118_FA,M02,43.6033217,3.8180833,1,2026-12-02,Groupe D,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Juvignac,La Mosson - Bionne,,1511-W,SPIR1117_FA,M02,43.6039817,3.8185183,0,2026-12-02,Groupe D,fèces,Cluster Avec 1509-P et 1511-G
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Juvignac,La Mosson - Bionne,,1510-G,SPIR1116_FA,M02,43.6040683,3.818605,0,2026-12-02,Groupe D,fèces,Cluster avec 1509-P et 1511-W
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Juvignac,La Mosson - Bionne,,1509-P,SPIR1115_FA,M02,43.60398,3.8184567,1,2026-12-02,Groupe D,fèces,Cluster avec 1511-W et 1510-G
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Lavérune,Prairie des Berges de La Mosson - Moulin de Tourtourel,Transect Master RAINET M03,1508-Z,SPIR1114_FA,M03,43.5715601,3.8125624,1,2026-12-02,HB,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Lavérune,Prairie des Berges de La Mosson - Moulin de Tourtourel,Transect Master RAINET M03,1507-J,SPIR1113_FA,M03,43.5730151,3.8142627,1,2026-12-02,HB,fèces,Écrasé mais reconnaissable comme crotte de ragondin
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Lavérune,Prairie des Berges de La Mosson - Moulin de Tourtourel,Transect Master RAINET M03,1506-T,SPIR1112_FA,M03,43.5718487,3.8126867,1,2026-12-02,HB,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Lavérune,Prairie des Berges de La Mosson - Moulin de Tourtourel,Transect Master RAINET M03,1505-D,SPIR1111_FA,M03,43.5731158,3.8143216,1,2026-12-02,HB,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Lavérune,Prairie des Berges de La Mosson - Moulin de Tourtourel,Transect Master RAINET M03,1504-N,SPIR1110_FA,M03,43.5720512,3.8131571,1,2026-12-02,HB,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Mireval,Le Maupas,,SPIR1039_FA,SPIR1039_FA,Mireval-LeMaupas,43.5061353,3.8105559,1,2026-11-29,sp,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Mireval,Le Maupas,,SPIR1038_FA,SPIR1038_FA,Mireval-LeMaupas,43.5060054,3.8110444,1,2026-11-29,sp,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Mireval,Le Maupas,,SPIR1037_FA,SPIR1037_FA,Mireval-lagunage,43.5056413,3.8100605,1,2026-11-29,sp,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Mireval,Le Maupas,,SPIR1036_FA,SPIR1036_FA,Mireval-lagunage,43.5056876,3.8105299,1,2026-11-29,sp,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Mireval,Le Maupas,,SPIR1035_FA,SPIR1035_FA,Mireval-lagunage,43.5059415,3.8100067,1,2026-11-29,sp,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Mireval,Le Maupas,,SPIR1034_FA,SPIR1034_FA,Mireval-lagunage,43.5060528,3.8090416,1,2026-11-29,sp,fèces,partiellement dans l'eau
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Mireval,Le Maupas,,SPIR1033_FA,SPIR1033_FA,Mireval-lagunage,43.5055319,3.8087479,1,2026-11-29,sp,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Mireval,Le Maupas,,SPIR1032_FA,SPIR1032_FA,Mireval-lagunage,43.5051705,3.8092666,0,2026-11-29,sp,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Juvignac,La Mosson - Bionne,,1713-R,SPIR1109_FA,M02,43.6033583,3.818045,1,2026-11-29,Groupe rainet D,fèces,A côté de 1705-T
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Juvignac,La Mosson - Bionne,,1712-B,SPIR1108_FA,M02,43.6051199,3.8189899,1,2026-11-29,Groupe rainet D,fèces,Quasiment immergée
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Juvignac,La Mosson - Bionne,,1705-T,SPIR1107_FA,M02,43.6033217,3.8179533,1,2026-11-29,Groupe rainet D,fèces,2 feces cote à cote avec 1713-R
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Juvignac,La Mosson - Bionne,,1704-D,SPIR1106_FA,M02,43.6039683,3.8185367,0,2026-11-29,Groupe rainet D,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Mireval,Le Maupas,,1631-A,SPIR1105_FA,Mireval-LeMaupas,43.5062821,3.8120982,1,2026-11-29,sp,fèces,"fin des tubes, des étiquettes et des sacs !"
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Gard,La Capelle-et-Masmolène,Étang de la Capelle,,SPIR1031_FA,SPIR1031_FA,ÉtangDeLaCapelle,44.0447501,4.5420844,1,2026-11-27,sp,fèces,bcp d'eau
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,PACA,Vaucluse,Orange,Contre-canal du Rhône près Auriac,,SPIR1030_FA,SPIR1030_FA,Canal long du Rhône,44.0727002,4.7727195,1,2026-11-27,sp,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,PACA,Vaucluse,Orange,Contre-canal du Rhône près Auriac,,SPIR1029_FA,SPIR1029_FA,Canal long du Rhône,44.0734994,4.7706872,1,2026-11-27,sp,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Montpellier,Port-Marianne,"transects Master RAINET 103, L03, 1032, L032",1714-I,SPIR1104_FA,L03-2,43.601906,3.8959087,1,2026-11-25,HB,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Montpellier,Port-Marianne,"transects Master RAINET 103, L03, 1032, L032",1711-L,SPIR1103_FA,L03-2,43.6028388,3.8962504,1,2026-11-25,HB,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Castelnau-le-Lez,Lez près Clinique du Parc,Transect Master RAINET L02,1539-E,SPIR1102_FA,L02,43.6347059,3.8893999,1,2026-11-25,SF-LP,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Castelnau-le-Lez,Lez près Clinique du Parc,Transect Master RAINET L02,1538-N,SPIR1101_FA,L02,43.6347193,3.8893258,1,2026-11-25,SF-LP,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Castelnau-le-Lez,Lez près Clinique du Parc,Transect Master RAINET L02,1525-N,SPIR1100_FA,L02,43.6354047,3.8898339,1,2026-11-25,SF-LP,fèces,"Sèche 
+Sur une petite plage en aval du parking. Sur les feuilles."
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Guzargues,croisement D109-x-LIEN,,SPIR1021_FA,SPIR1021_FA,Guzargues - D109-x-LIEN,43.7203133,3.9102972,1,2026-11-22,sp,fèces,dans l'eau
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Guzargues,croisement D109-x-LIEN,,SPIR1020_FA,SPIR1020_FA,Guzargues - D109-x-LIEN,43.7204663,3.9100508,1,2026-11-22,sp,fèces,dans l'eau
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Lavérune,Prairie des Berges de La Mosson - Moulin de Tourtourel,Transect Master RAINET M03,1522-Q,SPIR1022_FA,M03,43.5718283,3.8126283,1,2026-11-21,Rainet groupe CD,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Lavérune,Prairie des Berges de La Mosson - Moulin de Tourtourel,Transect Master RAINET M03,1521-A,SPIR1019_FA,M03,43.5718233,3.8126352,0,2026-11-21,Rainet groupe CD,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Lavérune,Prairie des Berges de La Mosson - Moulin de Tourtourel,Transect Master RAINET M03,1520-K,SPIR1018_FA,M03,43.5719291,3.8128907,0,2026-11-21,Rainet groupe CD,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Lavérune,Prairie des Berges de La Mosson - Moulin de Tourtourel,Transect Master RAINET M03,1519-U,SPIR1017_FA,M03,43.57237,3.8138417,0,2026-11-21,Rainet groupe CD,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Lavérune,Prairie des Berges de La Mosson - Moulin de Tourtourel,Transect Master RAINET M03,1518-E,SPIR1016_FA,M03,43.572315,3.8137467,0,2026-11-21,Rainet groupe CD,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Lavérune,Prairie des Berges de La Mosson - Moulin de Tourtourel,Transect Master RAINET M03,1517-O,SPIR1015_FA,M03,43.573615,3.81492,0,2026-11-21,Rainet groupe CD,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Lavérune,Prairie des Berges de La Mosson - Moulin de Tourtourel,Transect Master RAINET M03,1516-Y,SPIR1014_FA,M03,43.5721217,3.8132432,0,2026-11-21,Rainet groupe CD,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Lavérune,Prairie des Berges de La Mosson - Moulin de Tourtourel,Transect Master RAINET M03,1515-I,SPIR1013_FA,M03,43.5736149,3.8149179,0,2026-11-21,Rainet groupe CD,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Lavérune,Prairie des Berges de La Mosson - Moulin de Tourtourel,Transect Master RAINET M03,1514-S,SPIR1012_FA,M03,43.5737707,3.8149497,0,2026-11-21,Rainet groupe CD,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Lavérune,Prairie des Berges de La Mosson - Moulin de Tourtourel,Transect Master RAINET M03,1513-C,SPIR1011_FA,M03,43.574573,3.8150078,0,2026-11-21,Rainet groupe CD,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Lavérune,Prairie des Berges de La Mosson - Moulin de Tourtourel,Transect Master RAINET M03,1512-M,SPIR1010_FA,M03,43.5746412,3.8150162,0,2026-11-21,Rainet groupe CD,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Juvignac,Mosson près Le Martinet,Transect Master RAINET M01 (partie nord-ouest),1503-X,SPIR1009_FA,M01,43.6340567,3.8101232,0,2026-11-18,Rainet groupe CD,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Juvignac,Mosson près Le Martinet,Transect Master RAINET M01 (partie nord-ouest),1502-H,SPIR1008_FA,M01,43.634045,3.8101468,0,2026-11-18,Rainet groupe CD,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Juvignac,Mosson près Le Martinet,Transect Master RAINET M01 (partie nord-ouest),1501-R,SPIR1007_FA,M01,43.6339932,3.8099851,0,2026-11-18,Rainet groupe CD,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,FRANCE,Occitanie,Hérault,Lattes,Maison de la Nature,"parcelle ragondins n°4
+piégeur : Max Lecouturier",1675-F,SPIR1028_FA,999,43.5482733,3.9070774,1,2026-11-17,JB,fèces,3tubes tampon +1 écouvillon +1 sec +1crotte
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,FRANCE,Occitanie,Hérault,Lattes,Maison de la Nature,"parcelle ragondins n°4
+piégeur : Max Lecouturier",1674-P,SPIR1027_FA,999,43.5483482,3.9070552,0,2026-11-17,JB,fèces,3tubes tampon + 1 écouvillon +1 sec + crotte
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,FRANCE,Occitanie,Hérault,Lattes,Maison de la Nature,"parcelle ragondins n°4
+piégeur : Max Lecouturier",1673-Z,SPIR1026_FA,999,43.5491331,3.9070939,1,2026-11-17,JB,fèces,Moitié crotte
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,FRANCE,Occitanie,Hérault,Lattes,Maison de la Nature,"parcelle ragondins n°4
+piégeur : Max Lecouturier",1672-J,SPIR1025_FA,999,43.5491348,3.9071229,0,2026-11-17,JB,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Montpellier,Port-Marianne,"transects Master RAINET 103, L03, 1032, L032",1524-W,SPIR1024_FA,L032,43.6012766,3.8958286,1,2026-11-17,SF-MS-HB,fèces,"Anthropisé ++
+Sur une petite berge 
+3 petites crottes de même taille soit environ 4 cm ou 5 cm (à vue d'œil)
+1 Individu repéré visuellement sur le transect"
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,France,Occitanie,Hérault,Castelnau-le-Lez,Lez près Clinique du Parc,Transect Master RAINET L02,1523-G,SPIR1023_FA,L02 partie 2,43.6353683,3.8897917,0,2026-11-17,Rainet groupe cd,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,FRANCE,Occitanie,Hérault,Lattes,Maison de la Nature,"parcelle ragondins n°4
+piégeur : Max Lecouturier",1629-U,SPIR1006_FA,999,43.5558527,3.9111686,1,2026-10-31,sp,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,FRANCE,Occitanie,Hérault,Lattes,Maison de la Nature,"parcelle ragondins n°4
+piégeur : Max Lecouturier",1628-E,SPIR1005_FA,999,43.5501336,3.9069394,1,2026-10-31,sp,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,FRANCE,Occitanie,Hérault,Lattes,Maison de la Nature,"parcelle ragondins n°4
+piégeur : Max Lecouturier",1627-O,SPIR1004_FA,999,43.5483671,3.9070324,0,2026-10-31,sp,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,FRANCE,Occitanie,Hérault,Lattes,Maison de la Nature,"parcelle ragondins n°4
+piégeur : Max Lecouturier",1626-Y,SPIR1003_FA,999,43.5481233,3.9071247,1,2026-10-31,sp,fèces,1 seule prélevée
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,FRANCE,Occitanie,Hérault,Lattes,Maison de la Nature,"parcelle ragondins n°4
+piégeur : Max Lecouturier",1625-H,SPIR1002_FA,999,43.5464406,3.9066798,1,2026-10-31,sp,fèces,
+FRA - Leptonex - Ragondins 2025,Myocastor coypus,FRANCE,Occitanie,Hérault,Lattes,Maison de la Nature,"parcelle ragondins n°4
+piégeur : Max Lecouturier",1624-R,SPIR1001_FA,999,43.5474226,3.9057311,1,2026-10-31,S. Piry,fèces,enfin !
