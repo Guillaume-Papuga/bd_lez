@@ -215,8 +215,8 @@ feces26[37,] <- c("FRA- M2RAINET", "Lutra lutra", "France", "Occitanie", "Hérau
 n <- nrow(feces26)
 for (f in 38:71) {
   feces26[f,] <- c("FRA- M2RAINET", "Myocastor coypus", "France", "Occitanie", "Hérault", "Lavérune", 
-                    "Prairie des Berges de La Mosson - Moulin de Tourtourel", "Transect Master RAINET M03", "NA", "NA", "M03",  "X", 
-                    "Y", "NA", "2026-12-11", "MS-SF-HB-ZJL-AG", "fèces", "NA", "M03", "M03")
+                   "Prairie des Berges de La Mosson - Moulin de Tourtourel", "Transect Master RAINET M03", "NA", "NA", "M03",  "X", 
+                   "Y", "NA", "2026-12-11", "MS-SF-HB-ZJL-AG", "fèces", "NA", "M03", "M03")
   
 }
 
@@ -226,5 +226,5 @@ feces26[72,] <- c("FRA- M2RAINET", "Lutra lutra", "France", "Occitanie", "Hérau
 
 
 
-write.csv2(feces26, file.path(paste0(dir, "/data/processed/abondance_lutra_coypus_2026_", today,".csv")), na = "NA", row.names = F)
+write.csv2(feces26, file.path(paste0(dir, "/data/processed/abondance_lutra_coypus_", today,".csv")), na = "NA", row.names = F)
 
