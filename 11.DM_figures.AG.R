@@ -25,7 +25,7 @@ for (s in sp) {
            angle_col = c("45"),
            legend_breaks = c(0,1),
            main = (paste0("Présence absence ",s)),
-           fontsize = 14
+           fontsize = 20
            
   )
   dev.off()
