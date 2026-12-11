@@ -33,22 +33,23 @@ today <- today()
 
 ##04.Load data lutra/coypus ----------------------------------------------------
 ###041.Data M1 GEB 2025---------------------------------------------------------
-lutra25 <- read.csv(file.path(paste0(dir, "/data/raw/lutra_presence_2025.csv")), 
-                    header = T, sep = ",", dec = ".", skip = 1 # skipping line one un-useful
+lutra25 <- read.csv(file.path(paste0(dir, "/data/processed/lutra_presence_2025_2026-12-11.csv")), 
+                    header = T, sep = ";", dec = "."
                     )
-coypus25 <- read.csv(file.path(paste0(dir, "/data/raw/coypus_presence_2025.csv")), header = T, sep = ";", dec = ".") #raw data coypus
+coypus25 <- read.csv(file.path(paste0(dir, "/data/processed/coypus_presence_2025_2026-12-11.csv")), header = T, sep = ";", dec = ".") #raw data coypus
 
 ###042.Data M2 GEB 2025---------------------------------------------------------
-lutra26 <- read.csv(file.path(paste0(dir, "/data/raw/lutra_presence_2026.csv")), header = T, sep = ";", dec = ".") #raw data lutra
-coypus26 <- read.csv(file.path(paste0(dir, "/data/raw/coypus_presence_2026.csv")), header = T, sep = ";", dec = ".") #raw data coypus
+lutra26 <- read.csv(file.path(paste0(dir, "/data/processed/lutra_presence_2026_2026-12-11.csv")), header = T, sep = ";", dec = ".") #raw data lutra
+coypus26 <- read.csv(file.path(paste0(dir, "/data/processed/coypus_presence_2026_2026-12-11.csv")), header = T, sep = ";", dec = ".") #raw data coypus
 
 #1.0.DATA PRETREATMENT ------------------------------------------------------------
 lutra25$species <- "Lutra lutra"
 lutra25 <- lutra25 %>%
-  rename("10-01-2025" = "X.01.10.2022.", #supposed missclic in the data's year
-         "09-11-2025" = "X.11.09.2025.",
-         "12-11-2025" = "X.11.12.2025.",
-         "17-11-2025" = "X11.16.18.25") #16 to 18th nov 
+  rename("10-01-2025" = "X01.10.2025",
+         "09-11-2025" = "X09.11.2025",
+         "12-11-2025" = "X12.11.2025",
+         "16-11-2025" = "X16.11.2025",
+         "18-11-2025" = "X18.11.2025")
 
 lutra26$species <- "Lutra lutra"
 lutra26 <- lutra26 %>%
@@ -59,15 +60,17 @@ lutra26 <- lutra26 %>%
          "25-11-2026" = "X25.11.2026",
          "27-11-2026" = "X27.11.2026",
          "29-11-2026" = "X29.11.2026",
-         "2-12-2026" = "X2.12.2026" 
+         "02-12-2026" = "X02.12.2026",
+         "11-12-2026" = "X11.12.2026" 
   )
 
 coypus25$species <- "Myocastor coypus"
 coypus25 <- coypus25 %>%
-  rename("10-01-2025" = "X.01.10.2022.", #supposed missclic in the data's year
-         "09-11-2025" = "X.11.09.2025.",
-         "12-11-2025" = "X.11.12.2025.",
-         "17-11-2025" = "X11.16.18.25") #16 to 18th nov 
+  rename("10-01-2025" = "X01.10.2025",
+         "09-11-2025" = "X09.11.2025",
+         "12-11-2025" = "X12.11.2025",
+         "16-11-2025" = "X16.11.2025",
+         "18-11-2025" = "X18.11.2025")
 
 coypus26$species <- "Myocastor coypus"
 coypus26 <- coypus26 %>%
@@ -78,7 +81,8 @@ coypus26 <- coypus26 %>%
          "25-11-2026" = "X25.11.2026",
          "27-11-2026" = "X27.11.2026",
          "29-11-2026" = "X29.11.2026",
-         "2-12-2026" = "X2.12.2026" 
+         "02-12-2026" = "X02.12.2026",
+         "11-12-2026" = "X11.12.2026" 
   )
 
 #2.0.EXPLORATION DES DONNEES ---------------------------------------------------
@@ -86,22 +90,22 @@ coypus26 <- coypus26 %>%
 ###Sum per transects
 lutra25 <- lutra25 %>%
   mutate(
-    tot_t25 = rowSums(across(2:5), na.rm = TRUE)
+    tot_t25 = rowSums(across(2:6), na.rm = TRUE)
     )
 
 lutra26 <- lutra26 %>%
   mutate(
-    tot_t26 = rowSums(across(2:9), na.rm = TRUE)
+    tot_t26 = rowSums(across(2:10), na.rm = TRUE)
   )
 
 coypus25 <- coypus25 %>%
   mutate(
-    tot_t25 = rowSums(across(2:5), na.rm = TRUE)
+    tot_t25 = rowSums(across(2:6), na.rm = TRUE)
   )
 
 coypus26 <- coypus26 %>%
   mutate(
-    tot_t26 = rowSums(across(2:9), na.rm = TRUE)
+    tot_t26 = rowSums(across(2:10), na.rm = TRUE)
   )
 
 ### Bind tables
@@ -300,9 +304,9 @@ coords <- tibble::tribble(
   ~transect_id, ~longitude, ~latitude,
   "L01",  3.877583,  43.649053,
   "L02",  3.891882,  43.636922,
-  "L020", 3.897472,  43.610037,
-  "L03",  3.904098,  43.592512,
-  "L04",  3.8916794, 43.633211,
+  "L020", 3.8916794,  43.633211,
+  "L03",  3.897472,  43.610037,
+  "L04",  3.904098, 43.592512,
   "M01",  3.807342,  43.634319,
   "M02",  3.819479,  43.607017,
   "M03",  3.812337,  43.571335
@@ -401,8 +405,8 @@ ggplot() +
             color = "black", linewidth = 0.3) +                       #contours du rectangle
   scale_fill_manual(
     name = NULL,
-    values = c("Lutra lutra"       = "rosybrown", 
-               "Myocastor coypus"  = "steelblue2", 
+    values = c("Lutra lutra"       = "thistle3", 
+               "Myocastor coypus"  = "lightblue", 
                "Absente"           = "white"),
     breaks = c("Lutra lutra", "Myocastor coypus", "Absente"),
     labels = c("Lutra lutra (présente)",
@@ -462,31 +466,18 @@ ggplot() +
 ###4.1.Data --------------------------------------------------------------------
 feces25 <- read.csv2(file.path(paste0(dir, "/data/processed/abondance_lutra_coypus_2025_2026-12-10.csv")), 
                     header = T, sep = ";", dec = ".", encoding = "latin1")
-feces26 <- read.csv2(file.path(paste0(dir, "/data/processed/abondance_lutra_coypus_2026-12-10.csv")), 
+feces26 <- read.csv2(file.path(paste0(dir, "/data/processed/abondance_lutra_coypus_2026_2026-12-11.csv")), 
                      header = T, sep = ";", dec = ",")
 
 head(feces25)
 head(feces26)
 
-# feces25 <- feces25 %>%
-#   separate_wider_delim(Point.GPS, delim = ",", names = c("latitude", "longitude"), cols_remove = FALSE)
-
-
 # ###4.2.Plots -------------------------------------------------------------------
+#cf Albane
 
 ###4.3.Map ---------------------------------------------------------------------
 # Data
-coords <- tibble::tribble(
-  ~transect_id, ~longitude, ~latitude,
-  "L01",  3.877583,  43.649053,
-  "L02",  3.891882,  43.636922,
-  "L020", 3.897472,  43.610037,
-  "L03",  3.904098,  43.592512,
-  "L04",  3.8916794, 43.633211,
-  "M01",  3.807342,  43.634319,
-  "M02",  3.819479,  43.607017,
-  "M03",  3.812337,  43.571335
-)
+coords
 
 kk25 <- feces25 %>% 
   mutate(transect_id = stringr::str_extract(toupper(Nom.Transe), "[LM]0\\d+")) %>% 
@@ -500,17 +491,15 @@ kk25_tr <- kk25 %>%
     n_lutra = sum(Especes == "Lutra lutra", na.rm = TRUE),
     prop_lutra = n_lutra / n_tot,
     n_coypus = sum(Especes == "Myocastor coypus", na.rm = TRUE),
-    prop_coypus = n_coypus / n_tot,
-    latitude = latitude,
-    longitude = longitude
-  )
+    prop_coypus = n_coypus / n_tot
+  ) %>%
+  add_row(transect_id = "L020", n_tot = NA, n_lutra = NA, n_coypus = NA, .after = 2)
 
 kk25_tr <- kk25_tr %>% 
   mutate(transect_id = stringr::str_extract(toupper(transect_id), "[LM]0\\d+")) %>% 
   left_join(coords, by = "transect_id")
 
 kk25_tr
-
 
 ggplot() +
   geom_polygon(data = monde,                                                   #couche de base
@@ -536,7 +525,7 @@ ggplot() +
            crs = 4326) +                                                        #projection WGS84
   labs(x = "Longitude", y = "Latitude",
        title = "Cartographie des échantillons détectés de
-       L. lutra et M. coypus détectées en 2025")+
+       L. lutra et M. coypus en 2025")+
   annotation_scale(location = "bl") +                               #bl = bottom left, set up manually with pad_x et pad_y = unit(0.05, "cm")
   annotation_north_arrow(height = unit(0.8, "cm"),                  #taille de la flèche (hauteur)
                          width = unit(0.8, "cm"),                   #taille de la flèche (largeur)
@@ -551,7 +540,7 @@ library(PieGlyph)
 
 #pour les tailles dans les légendes
 breaks <- c(8, 12, 16, 20)
-lim <- range(kk25_tr$n_tot)
+lim <- range(na.omit(kk25_tr$n_tot)) #because of L020's NA
 rayons <- 0.25 + (breaks - lim[1]) / diff(lim) * (0.6 - 0.25)
 
 ggplot() +
@@ -632,7 +621,7 @@ ggplot() +
                  slices = c("n_lutra", "n_coypus"),
                  colour = "black") +
   scale_radius_continuous(name = "Nb d'échantillons",
-                          range = c(0.25, 0.6),
+                          range = c(0.2, 0.55),
                           breaks = breaks) +
   scale_fill_manual(name = NULL,
                     values = c(n_lutra = "rosybrown", n_coypus = "steelblue2"),
@@ -651,3 +640,4 @@ ggplot() +
   annotation_north_arrow(location = "tr",
                          height = unit(0.8, "cm"), width = unit(0.8, "cm"),
                          style = north_arrow_fancy_orienteering())
+
