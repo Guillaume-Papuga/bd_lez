@@ -49,7 +49,7 @@ rownames(lutra26_t) <- NULL
 lutra26_t
 
 #export csv
-write.csv2(lutra26_t, file.path(paste0(dir, "/data/processed/lutra_presence_", today, ".csv")), na = "NA", row.names = F)
+write.csv2(lutra26_t, file.path(paste0(dir, "/data/processed/lutra_presence_2026_", today, ".csv")), na = "NA", row.names = F)
 
 
 
@@ -63,7 +63,7 @@ rownames(coypus26_t) <- NULL
 coypus26_t
 
 #export csv
-write.csv2(coypus26_t, file.path(paste0(dir, "/data/processed/coypus_presence_", today, ".csv")), na = "NA", row.names = F)
+write.csv2(coypus26_t, file.path(paste0(dir, "/data/processed/coypus_presence_2026_", today, ".csv")), na = "NA", row.names = F)
 
 
 # #2. Feces abundance data -------------------------------------------------------
