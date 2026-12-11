@@ -4,8 +4,8 @@
 ## Presence-absence matrix ----------------------------------------------------- 
 
 sp <- c(
-  "coypus_2025", "lutra_2025"
-  # "coypus_2026", "lutra_2026"
+  "coypus_2025", "lutra_2025",
+  "coypus_2026", "lutra_2026"
 )
 
 for (s in sp) {
@@ -17,7 +17,6 @@ for (s in sp) {
   }else{
     y <- y[,2:10] 
   }
-  # y <- y[,2:10] # 2026
 
   png(file.path(p.figures.dm,paste0("pz.abs.matrix.",s,".png")),
       width = 1000,
