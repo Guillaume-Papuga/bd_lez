@@ -45,16 +45,16 @@ date <- today()
 # Call to latest processed data function 
 # -> maybe we do it here to not have to do it in every script 
 latest.lutra_2025 <- get_latest_lutra2025(p.proc.data) 
-data_lutra_2025 <- read.csv(file = file.path(latest.lutra_2025))
+data_lutra_2025 <- read.csv(file = file.path(latest.lutra_2025),sep = ";")
 
 latest.coypus_2025 <- get_latest_coypus2025(p.proc.data) 
-data_coypus_2025 <- read.csv(file = file.path(latest.coypus_2025))
+data_coypus_2025 <- read.csv(file = file.path(latest.coypus_2025), sep = ";")
 
 latest.lutra_2026 <- get_latest_lutra2026(p.proc.data) 
-data_lutra_2026 <- read.csv(file = file.path(latest.lutra_2026))
+data_lutra_2026 <- read.csv(file = file.path(latest.lutra_2026), sep = ";")
 
 latest.coypus_2026 <- get_latest_coypus2026(p.proc.data) 
-data_coypus_2026 <- read.csv(file = file.path(latest.coypus_2026))
+data_coypus_2026 <- read.csv(file = file.path(latest.coypus_2026), sep = ";")
 
 # A ajouter pour modifier en une fois pour tous les df 
 # function(i) {
@@ -64,7 +64,8 @@ data_coypus_2025 <- data_coypus_2025 %>%
   rename("01/10/2025" = "X01.10.2025",
          "09/11/2025" = "X09.11.2025",
          "12/11/2025" = "X12.11.2025",
-         "16-18/11/2025" = "X16.18.11.2025")
+         "16/11/2025" = "X16.11.2025",
+         "18/11/2025" = "X18.11.2025")
 data_coypus_2026 <- data_coypus_2026 %>%
   rename("13/11/2026" = "X13.11.2026",
          "17/11/2026" = "X17.11.2026",
@@ -73,12 +74,14 @@ data_coypus_2026 <- data_coypus_2026 %>%
          "25/11/2026" = "X25.11.2026",
          "27/11/2026" = "X27.11.2026",
          "29/11/2026" = "X29.11.2026",
-         "2/12/2026" = "X2.12.2026")
+         "2/12/2026" = "X02.12.2026",
+         "11/12/2026" = "X02.12.2026")
 data_lutra_2025 <- data_lutra_2025 %>%
   rename("01/10/2025" = "X01.10.2025",
          "09/11/2025" = "X09.11.2025",
          "12/11/2025" = "X12.11.2025",
-         "16-18/11/2025" = "X16.18.11.2025")
+         "16/11/2025" = "X16.11.2025",
+         "18/11/2025" = "X18.11.2025")
 data_lutra_2026 <- data_lutra_2026 %>%
   rename("13/11/2026" = "X13.11.2026",
          "17/11/2026" = "X17.11.2026",
@@ -87,7 +90,8 @@ data_lutra_2026 <- data_lutra_2026 %>%
          "25/11/2026" = "X25.11.2026",
          "27/11/2026" = "X27.11.2026",
          "29/11/2026" = "X29.11.2026",
-         "2/12/2026" = "X2.12.2026")
+         "2/12/2026" = "X02.12.2026",
+         "11/12/2026" = "X02.12.2026")
 
 # 02. --------------------------------------------------------------------------
 # DATA PROCESSING --------------------------------------------------------------
