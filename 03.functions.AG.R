@@ -89,3 +89,7 @@ get_latest_coypus2026 <- function(path) {# creates the list of all files matchin
   files[which.max(dates)] # keeps the latest date/version of the file 
 }
 
+## data loading ----------------------------------------------------------------
+# used in 05.R: lastest version of processed meteo data
+
+data_meteo<-read.csv2('data_meteo_processed.csv', sep=";", h=T)	
