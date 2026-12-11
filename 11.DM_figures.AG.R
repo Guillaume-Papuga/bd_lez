@@ -4,15 +4,21 @@
 ## Presence-absence matrix ----------------------------------------------------- 
 
 sp <- c(
-  # "coypus_2025", "lutra_2025",
-  "coypus_2026", "lutra_2026"
+  "coypus_2025", "lutra_2025"
+  # "coypus_2026", "lutra_2026"
 )
 
 for (s in sp) {
   y <- get(paste0("data_",s))
   rownames(y) <- y$transect
-  y <- y[,3:10]
-  
+  year <- str_sub(s,-2,-1)
+  if (year == 25) {
+    y <- y[,2:6]
+  }else{
+    y <- y[,2:10] 
+  }
+  # y <- y[,2:10] # 2026
+
   png(file.path(p.figures.dm,paste0("pz.abs.matrix.",s,".png")),
       width = 1000,
       height = 800)
@@ -210,7 +216,7 @@ dev.off()
 ## Abondance indices de présence ----------------------------------
 ### Data -----------------------------------------------------------------------
 
-ab_lutra_coypus_2026 <- read.csv(file = file.path(p.proc.data, "abondance_lutra_coypus_2026_2026-12-10.csv"),
+ab_lutra_coypus_2026 <- read.csv(file = file.path(p.proc.data, "abondance_lutra_coypus_2026_2026-12-11.csv"),
                             sep = ";")|>
   select(taxon_name,date_collecte,transect_id)|>
   mutate(N = 1)|>
@@ -219,7 +225,7 @@ ab_lutra_coypus_2026 <- read.csv(file = file.path(p.proc.data, "abondance_lutra_
   rename("Transect" = "transect_id",
          "Espece" = "taxon_name")|>
   mutate(Annee = 2026)|>
-  mutate(N_indices = -N_indices)
+  mutate(N_indices_neg = -N_indices)
 
 ab_lutra_coypus_2025 <- read.csv(file = file.path(p.proc.data, "abondance_lutra_coypus_2025_2026-12-10.csv"),
                                  sep = ";")|>
@@ -236,7 +242,7 @@ ab_lutra_coypus <- rbind(ab_lutra_coypus_2025, ab_lutra_coypus_2026)
 png(file.path(p.figures.dm,paste0("cumul.indice.png")),
     width = 800,
     height = 300)
-ggplot(ab_lutra_coypus, aes(x = Transect, y = N_indices,
+ggplot(ab_lutra_coypus, aes(x = Transect, y = N_indices_neg,
                      fill = interaction(Annee, Espece))) +
   geom_col(aes(group = Espece)
            ,position = position_dodge(width = 1)
@@ -258,7 +264,8 @@ dev.off()
 
 
 
-
+ab_lutra_coypus_2026 <-ab_lutra_coypus_2026|>
+  mutate(N_indices = N_indices)
 
 
 
