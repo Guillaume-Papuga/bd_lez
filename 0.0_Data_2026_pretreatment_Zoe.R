@@ -16,7 +16,8 @@ library("dplyr")
 library("sf")   #geographic data
 
 ## Load data csv ---------------------------------------------------------------
-data26 <- read.csv(file.path(paste0(dir, "/data/raw/presence_absence_lutra_coypus_2026.csv")), header = T, sep = ",", dec = ".")
+data26 <- read.csv(file.path(paste0(dir, "/data/raw/presence_absence_lutra_coypus_2026.csv")), 
+                   header = T, sep = ";", dec = ".")
 
 #1. Presence absence data pre-processing ----------------------------------------------------------
 ## Cleaning --------------------------------------------------------------------
