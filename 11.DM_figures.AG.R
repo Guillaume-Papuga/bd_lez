@@ -4,15 +4,20 @@
 ## Presence-absence matrix ----------------------------------------------------- 
 
 sp <- c(
-  # "coypus_2025", "lutra_2025",
+  "coypus_2025", "lutra_2025",
   "coypus_2026", "lutra_2026"
 )
 
 for (s in sp) {
   y <- get(paste0("data_",s))
   rownames(y) <- y$transect
-  y <- y[,3:10]
-  
+  year <- str_sub(s,-2,-1)
+  if (year == 25) {
+    y <- y[,2:6]
+  }else{
+    y <- y[,2:10] 
+  }
+
   png(file.path(p.figures.dm,paste0("pz.abs.matrix.",s,".png")),
       width = 1000,
       height = 800)
@@ -210,7 +215,7 @@ dev.off()
 ## Abondance indices de présence ----------------------------------
 ### Data -----------------------------------------------------------------------
 
-ab_lutra_coypus_2026 <- read.csv(file = file.path(p.proc.data, "abondance_lutra_coypus_2026_2026-12-10.csv"),
+ab_lutra_coypus_2026 <- read.csv(file = file.path(p.proc.data, "abondance_lutra_coypus_2026_2026-12-11.csv"),
                             sep = ";")|>
   select(taxon_name,date_collecte,transect_id)|>
   mutate(N = 1)|>
@@ -232,7 +237,7 @@ ab_lutra_coypus_2025 <- read.csv(file = file.path(p.proc.data, "abondance_lutra_
 
 ab_lutra_coypus <- rbind(ab_lutra_coypus_2025, ab_lutra_coypus_2026)
 
-### Histogramme ----------------------------------------------------------------
+### Histogramme par transect ----------------------------------------------------------------
 png(file.path(p.figures.dm,paste0("cumul.indice.png")),
     width = 800,
     height = 300)
@@ -257,11 +262,34 @@ ggplot(ab_lutra_coypus, aes(x = Transect, y = N_indices,
 dev.off()
 
 
+### Histogramme indices cumulés par année --------------------------------------
+ab_lutra_coypus_2026 <-ab_lutra_coypus_2026|>
+  mutate(N_indices = abs(N_indices))
+ab_lutra_coypus <- rbind(ab_lutra_coypus_2025, ab_lutra_coypus_2026)
 
 
-
-
-
+png(file.path(p.figures.dm,paste0("cumul.annee.png")),
+    width = 800,
+    height = 300)
+ggplot(ab_lutra_coypus, aes(x = Annee, y = N_indices,
+                            fill = interaction(Annee, Espece))) +
+  geom_col(aes(group = Espece)
+           ,position = position_dodge(width = 1)
+  )+
+  scale_fill_manual(values = c(
+    "2025.Lutra lutra"      = "thistle3",
+    "2026.Lutra lutra"      = "rosybrown",
+    "2025.Myocastor coypus" = "lightblue",
+    "2026.Myocastor coypus" = "steelblue2"),
+    labels = c("L.lutra (2025)",
+               "L.lutra (2026)",
+               "M.coypus (2025)",
+               "M.coypus (2026)")) +
+  theme_light() +
+  labs(title = "Nombre cumulé d'indices pour chaque espèce",
+       y = "Nombre cumulé d'indices de présence", x = "Transects",
+       fill= "Espèce par année")
+dev.off()
 
 
 
