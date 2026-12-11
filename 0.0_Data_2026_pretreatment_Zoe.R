@@ -30,7 +30,6 @@ lutra26 <- data26 %>%
 
 coypus26 <- data26 %>% 
   filter(species == "ragondin")
-coypus26[7,9] <- NA  #to correct a missclic (no data at M03 the 29/11/26)
 
 #check
 lutra26
