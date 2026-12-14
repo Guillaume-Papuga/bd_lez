@@ -4,7 +4,7 @@
 ## Urban Area ------------------------------------------------------------------
 source(file = file.path(paste0(dir, "/111.DM_dataCLC_proportion.AG.R")))
 
-## Filtering -------------------------------------------------------------------
+### Filtering -------------------------------------------------------------------
 Urban_area <- Surfaces |>
   filter(Code_18 %in% c('112','121','122'))|>
   group_by(River)|>
@@ -12,10 +12,22 @@ Urban_area <- Surfaces |>
   filter(River != c("Lez", "Mosson"))
 Urban_area[nrow(Urban_area)+1,1] <- "L01"
 Urban_area[nrow(Urban_area),2] <- 0
-
+Urban_area[nrow(Urban_area)+1,1] <- "M02"
+Urban_area[nrow(Urban_area),2] <- 0
 # 112	Discontinuous urban fabric
 # 121	Industrial or commercial units
 # 122	Road and rail networks and associated land
+
+### Ready for occupancy --------------------------------------------------------
+
+ordre2025 <- c("L01", "L02", "L03", "L04", "M01", "M02", "M03") 
+ordre2026 <- c("L02", "L03", "L04", "L020", "M01", "M02", "M03") 
+
+Urban_area2025 <- Urban_area[order(match(Urban_area$River, ordre2025)), ] # Ordonné 
+Urban_area2025 <- Urban_area2025[-c(8),] # retrait transect pas échantillonné
+  
+Urban_area2026 <- Urban_area[order(match(Urban_area$River, ordre2026)), ] # Ordonné
+Urban_area2026 <- Urban_area2026[-c(8),] # retrait transect pas échantillonné
 
 ## Flow rate -------------------------------------------------------------------
 flow_Lez_amont <- read.csv(file.path(p.flow,"/data_debit_LezY3200020_2025-2026.csv"),
@@ -39,6 +51,7 @@ flow_Mosson$Date..TU. <- substr(flow_Mosson$Date..TU. ,
 
 flow <- rbind(flow_Lez_amont, flow_Mosson)
 
+### Figures -------------------------------------------------------------------- 
 png(file.path(p.figures.dm,paste0("flow.rate.png")),
     width = 800,
     height = 300)
@@ -69,6 +82,29 @@ ggplot() +
     plot.title = element_text(size = 16, face = "bold")
   )
 dev.off()
+
+### Ready for occupancy --------------------------------------------------------
+occ_dates2025 <- read.csv(file = file.path(p.dates, "dates_occasions_capture2025.csv"), sep = ";")
+occ_dates2025 <- c(occ_dates2025$occ.1, occ_dates2025$occ.2,
+                   occ_dates2025$occ.3, occ_dates2025$occ.4)
+occ_dates2025 <- unique(occ_dates2025)
+
+occ_dates2026 <- read.csv(file = file.path(p.dates, "dates_occasions_capture2026.csv"), sep = ";")
+occ_dates2026 <- c(occ_dates2026$occ.1, occ_dates2026$occ.2,
+                   occ_dates2026$occ.3)
+occ_dates2026 <- unique(occ_dates2026)
+
+flow_Lez_aval2025 <- flow_Lez_aval|>
+  filter(Date..TU. %in% occ_dates2025)
+flow_Lez_aval2026 <- flow_Lez_aval|>
+  filter(Date..TU. %in% occ_dates2026)
+
+# PAS DE DONNEES POUR 2025
+# flow_Mossonl2025 <- flow_Mosson|>
+#   filter(Date..TU. %in% occ_dates2025)
+flow_Mosson2026 <- flow_Mosson|>
+  filter(Date..TU. %in% occ_dates2026)
+
 ### Correlation flow rate Lez - Mosson ----------------------------------------- 
 flow.cor <- flow_Mosson |>
   left_join(flow_Lez_amont, by = "Date..TU.")
