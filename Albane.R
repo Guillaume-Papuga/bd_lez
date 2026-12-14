@@ -22,6 +22,7 @@ p.figures.an <- file.path(paste0(dir, "/figures/analysis"))
 
 p.carto <- file.path(paste0(dir, "/data/couches-carto"))
 p.flow <- file.path(paste0(dir, "/data/debit"))
+p.dates <- file.path(paste0(dir, "/data/dates"))
 
 
 ## Libraries -------------------------------------------------------------------
