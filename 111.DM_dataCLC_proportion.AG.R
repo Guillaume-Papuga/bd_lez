@@ -32,10 +32,11 @@ if (!exists("CLC100_L020")) {
   CLC100_L020$Nom.Transe <- "L020"
 }
 
-if (!exists("CLC")) {
-  CLC <- st_read(file.path(p.carto, "CLC.shp"))
-  CLC <- st_transform(CLC, 2154)
-}
+# Not needed 
+# if (!exists("CLC")) {
+#   CLC <- st_read(file.path(p.carto, "CLC.shp"))
+#   CLC <- st_transform(CLC, 2154)
+# }
 
 
 geom <- c("Lez", "Mosson")
