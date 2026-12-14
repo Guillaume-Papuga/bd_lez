@@ -1,7 +1,7 @@
 ###################################
 #           SCRIPT 01             #
 #     Created the 10/11/2026      #
-#    Modified the 10/12/2026      #
+#    Modified the 14/12/2026      #
 ###################################
 
 #00.SETTINGS ---------------------------------------------------------------------
@@ -539,9 +539,14 @@ ggplot() +
 library(PieGlyph)
 
 #pour les tailles dans les légendes
-breaks <- c(8, 12, 16, 20)
-lim <- range(na.omit(kk25_tr$n_tot)) #because of L020's NA
-rayons <- 0.25 + (breaks - lim[1]) / diff(lim) * (0.6 - 0.25)
+classes <- c("1-8", "9-12", "13-16", "≥17")
+rayons  <- setNames(c(0.20, 0.30, 0.42, 0.55), classes)  # en cm
+
+kk25_tr <- kk25_tr %>%
+  mutate(classe = cut(n_tot, breaks = c(0, 8, 12, 16, Inf), labels = classes))
+
+transects25 <- kk25_tr %>% 
+  filter(transect_id != "L020")
 
 ggplot() +
   geom_polygon(data = monde, aes(x = long, y = lat, group = group),
@@ -550,17 +555,29 @@ ggplot() +
   geom_sf(data = lez, fill = NA, color = "cadetblue2", linewidth = 0.7) +
   geom_sf(data = mosson, fill = NA, color = "cadetblue2", linewidth = 0.7) +
   geom_pie_glyph(data = kk25_tr,
-                 aes(x = longitude, y = latitude, radius = n_tot),
+                 aes(x = longitude, y = latitude, radius = classe),
                  slices = c("n_lutra", "n_coypus"),
                  colour = "black") +
-  scale_radius_continuous(name = "Nb d'échantillons",
-                          range = c(0.25, 0.6),
-                          breaks = breaks) +
+  scale_radius_manual(values = rayons, guide = "none") +
+  # points invisibles, uniquement pour la légende
+  geom_point(data = kk25_tr,
+             aes(x = longitude, y = latitude, size = classe),
+             alpha = 0, show.legend = TRUE) +
+  scale_size_manual(name = "Nb d'indices",
+                    values = rayons * 26.7,  # rayon en cm -> taille de point
+                    limits = classes) +
+  geom_text(data = transects25,
+            aes(x = longitude, y = latitude, label = transect_id),
+            colour = "black", size = 3,
+            hjust = 0, #décaler les labels verticalement
+            nudge_x = 0.008) +  #décaler les labels horizontalement
   scale_fill_manual(name = NULL,
                     values = c(n_lutra = "rosybrown", n_coypus = "steelblue2"),
                     labels = c(n_lutra = "Lutra lutra",
                                n_coypus = "Myocastor coypus")) +
-  guides(radius = guide_legend(override.aes = list(radius = rayons * 2.66)),
+  guides(size = guide_legend(override.aes = list(alpha = 1, shape = 21,
+                                                 fill = "white",
+                                                 colour = "black")),
          fill = guide_legend(keywidth = unit(0.6, "cm"),
                              keyheight = unit(0.6, "cm"))) +
   theme(legend.key.size = unit(1.3, "cm")) +
@@ -568,7 +585,7 @@ ggplot() +
            ylim = range(kk25_tr$latitude, na.rm = TRUE) + c(-0.01, 0.01),
            crs = 4326) +
   labs(x = "Longitude", y = "Latitude",
-       title = "Échantillons de L. lutra et M. coypus détectés en 2025") +
+       title = "Indice de présence de L. lutra et M. coypus détectés en 2025") +
   annotation_scale(location = "bl") +
   annotation_north_arrow(location = "tr",
                          height = unit(0.8, "cm"), width = unit(0.8, "cm"),
@@ -605,10 +622,14 @@ kk26_tr
 library(PieGlyph)
 
 #pour les tailles dans les légendes
-lim    <- range(kk26_tr$n_tot)
-breaks <- c(8, 12, 16, 20)
-breaks <- breaks[breaks >= lim[1] & breaks <= lim[2]]
-rayons <- 0.25 + (breaks - lim[1]) / diff(lim) * (0.6 - 0.25)
+classes <- c("1-8", "9-12", "13-16", "≥17")
+rayons  <- setNames(c(0.20, 0.30, 0.42, 0.55), classes)  # en cm
+
+kk26_tr <- kk26_tr %>%
+  mutate(classe = cut(n_tot, breaks = c(0, 8, 12, 16, Inf), labels = classes))
+
+transects26 <- kk26_tr %>% 
+  filter(transect_id != "L01")
 
 ggplot() +
   geom_polygon(data = monde, aes(x = long, y = lat, group = group),
@@ -617,17 +638,29 @@ ggplot() +
   geom_sf(data = lez, fill = NA, color = "cadetblue2", linewidth = 0.7) +
   geom_sf(data = mosson, fill = NA, color = "cadetblue2", linewidth = 0.7) +
   geom_pie_glyph(data = kk26_tr,
-                 aes(x = longitude, y = latitude, radius = n_tot),
+                 aes(x = longitude, y = latitude, radius = classe),
                  slices = c("n_lutra", "n_coypus"),
                  colour = "black") +
-  scale_radius_continuous(name = "Nb d'échantillons",
-                          range = c(0.2, 0.55),
-                          breaks = breaks) +
+  scale_radius_manual(values = rayons, guide = "none") +
+  # points invisibles, uniquement pour la légende
+  geom_point(data = kk26_tr,
+             aes(x = longitude, y = latitude, size = classe),
+             alpha = 0, show.legend = TRUE) +
+  scale_size_manual(name = "Nb d'indices",
+                    values = rayons * 26.7,  # rayon en cm -> taille de point
+                    limits = classes) +
+  geom_text(data = transects26,
+            aes(x = longitude, y = latitude, label = transect_id),
+            colour = "black", size = 3,
+            hjust = 0, #décaler les labels verticalement
+            nudge_x = 0.008) +  #décaler les labels horizontalement
   scale_fill_manual(name = NULL,
                     values = c(n_lutra = "rosybrown", n_coypus = "steelblue2"),
                     labels = c(n_lutra = "Lutra lutra",
                                n_coypus = "Myocastor coypus")) +
-  guides(radius = guide_legend(override.aes = list(radius = rayons * 2.66)),
+  guides(size = guide_legend(override.aes = list(alpha = 1, shape = 21,
+                                                 fill = "white",
+                                                 colour = "black")),
          fill = guide_legend(keywidth = unit(0.6, "cm"),
                              keyheight = unit(0.6, "cm"))) +
   theme(legend.key.size = unit(1.3, "cm")) +
@@ -635,7 +668,7 @@ ggplot() +
            ylim = range(kk26_tr$latitude, na.rm = TRUE) + c(-0.01, 0.01),
            crs = 4326) +
   labs(x = "Longitude", y = "Latitude",
-       title = "Échantillons de L. lutra et M. coypus détectés en 2026") +
+       title = "Indice de présence de L. lutra et M. coypus détectés en 2026") +
   annotation_scale(location = "bl") +
   annotation_north_arrow(location = "tr",
                          height = unit(0.8, "cm"), width = unit(0.8, "cm"),
