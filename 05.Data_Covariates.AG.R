@@ -51,6 +51,28 @@ flow_Mosson$Date..TU. <- substr(flow_Mosson$Date..TU. ,
 
 flow <- rbind(flow_Lez_amont, flow_Mosson)
 
+### Ready for occupancy --------------------------------------------------------
+occ_dates2025 <- read.csv(file = file.path(p.dates, "dates_occasions_capture2025.csv"), sep = ";")
+occ_dates2025 <- c(occ_dates2025$occ.1, occ_dates2025$occ.2,
+                   occ_dates2025$occ.3, occ_dates2025$occ.4)
+occ_dates2025 <- unique(occ_dates2025)
+
+occ_dates2026 <- read.csv(file = file.path(p.dates, "dates_occasions_capture2026.csv"), sep = ";")
+occ_dates2026 <- c(occ_dates2026$occ.1, occ_dates2026$occ.2,
+                   occ_dates2026$occ.3)
+occ_dates2026 <- unique(occ_dates2026)
+
+flow_Lez_aval2025 <- flow_Lez_aval|>
+  filter(Date..TU. %in% occ_dates2025)
+flow_Lez_aval2026 <- flow_Lez_aval|>
+  filter(Date..TU. %in% occ_dates2026)
+
+# # PAS DE DONNEES POUR 2025
+# # flow_Mossonl2025 <- flow_Mosson|>
+# #   filter(Date..TU. %in% occ_dates2025)
+# flow_Mosson2026 <- flow_Mosson|>
+#   filter(Date..TU. %in% occ_dates2026)
+
 ### Figures -------------------------------------------------------------------- 
 png(file.path(p.figures.dm,paste0("flow.rate.png")),
     width = 800,
@@ -82,28 +104,6 @@ ggplot() +
     plot.title = element_text(size = 16, face = "bold")
   )
 dev.off()
-
-### Ready for occupancy --------------------------------------------------------
-occ_dates2025 <- read.csv(file = file.path(p.dates, "dates_occasions_capture2025.csv"), sep = ";")
-occ_dates2025 <- c(occ_dates2025$occ.1, occ_dates2025$occ.2,
-                   occ_dates2025$occ.3, occ_dates2025$occ.4)
-occ_dates2025 <- unique(occ_dates2025)
-
-occ_dates2026 <- read.csv(file = file.path(p.dates, "dates_occasions_capture2026.csv"), sep = ";")
-occ_dates2026 <- c(occ_dates2026$occ.1, occ_dates2026$occ.2,
-                   occ_dates2026$occ.3)
-occ_dates2026 <- unique(occ_dates2026)
-
-flow_Lez_aval2025 <- flow_Lez_aval|>
-  filter(Date..TU. %in% occ_dates2025)
-flow_Lez_aval2026 <- flow_Lez_aval|>
-  filter(Date..TU. %in% occ_dates2026)
-
-# PAS DE DONNEES POUR 2025
-# flow_Mossonl2025 <- flow_Mosson|>
-#   filter(Date..TU. %in% occ_dates2025)
-flow_Mosson2026 <- flow_Mosson|>
-  filter(Date..TU. %in% occ_dates2026)
 
 ### Correlation flow rate Lez - Mosson ----------------------------------------- 
 flow.cor <- flow_Mosson |>
